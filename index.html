@@ -8,6 +8,15 @@
   <meta name="referrer" content="no-referrer">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="SimpleDo">
+  <script>
+    // Only a plain browser visit opens the app chooser. Preserve authentication,
+    // capture shortcuts, installed planner launches and offline sessions.
+    if (location.hostname === 'simpledo.co.uk' && location.pathname === '/' &&
+        !location.search && !location.hash && navigator.onLine &&
+        !navigator.standalone && !matchMedia('(display-mode: standalone)').matches) {
+      location.replace('/apps/');
+    }
+  </script>
   <title>SimpleDo</title>
   <link rel="canonical" href="https://simpledo.co.uk/">
   <link rel="manifest" href="./manifest.webmanifest">
