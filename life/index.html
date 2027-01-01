@@ -109,7 +109,7 @@ let known=new Set(),checkVersion=0
 const saving=new Set(),failures=new Map()
 function paintButtons(){
  document.querySelectorAll('#three .story').forEach(card=>{
-  const key=card.dataset.key,b=card.querySelector('button'),saved=known.has(key),pending=saving.has(key)
+  const key=card.dataset.key,b=card.querySelector('.save-story'),saved=known.has(key),pending=saving.has(key)
   const label=saved?'✓ Saved to SimpleNotes':pending?'Saving…':failures.has(key)?'Retry save':'Save to SimpleNotes'
   b.textContent=label;b.disabled=saved||pending;b.classList.toggle('is-saved',saved)
   b.setAttribute('aria-label',label+' — '+card.querySelector('strong').textContent.replace(' ↗',''))
@@ -146,7 +146,7 @@ function renderArticles(){
    const el=document.createElement(tag);el.textContent=txt;a.append(el)
   }
   const card=document.createElement('article');card.className='story';card.dataset.key=articleKey(item.url)
-  const b=document.createElement('button');b.type='button';b.onclick=()=>saveArticle(item)
+  const b=document.createElement('button');b.type='button';b.className='save-story';b.onclick=()=>saveArticle(item)
   const status=document.createElement('div');status.setAttribute('role','status')
   card.append(a,tagChips(topicsFor(item)),b,status);cards.append(card)
  }
