@@ -1,4 +1,13 @@
-<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffffff"><title>SimpleNotes</title><link rel="icon" href="/simpledo-icon-v3.svg"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><link rel="stylesheet" href="/styles.css?v=33"><link rel="stylesheet" href="/workspace.css?v=1"><body class="companion notes"><div id="account" aria-live="polite">Checking your SimpleDo account…</div><div id="privateApp" class="app-shell" hidden><aside class="sidebar" aria-label="Main navigation"><a href="/notes/" class="brand" aria-label="SimpleNotes home"><span class="brand-mark"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3H19V15L13 21H5ZM13 21V15H19M9 8H15M9 12H12"/></svg></span><span class="brand-text"><strong>simplenotes<span class="brand-dot">.</span></strong></span></a><nav class="nav-list" id="views" aria-label="Views"></nav><nav class="app-picker" aria-label="Switch apps"><span class="sidebar-label">APPS</span><a aria-label="SimpleDo" style="--accent:#4578c9" href="/index.html#planner"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12L10 18 21 5"/></svg><span><span class="prefix">Simple</span>Do</span></a><a aria-label="SimpleNotes" style="--accent:#167565" aria-current="page" href="/notes/"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3H19V15L13 21H5ZM13 21V15H19M9 8H15M9 12H12"/></svg><span><span class="prefix">Simple</span>Notes</span></a><a aria-label="SimpleLife" style="--accent:#be3565" href="/life/"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18H22M5 15A7 7 0 0 1 19 15M12 2V5M2 6L4 8M20 8L22 6M7 22H17"/></svg><span><span class="prefix">Simple</span>Life</span></a></nav><div class="sidebar-spacer"></div></aside><div class="content"><header class="topbar"><div class="breadcrumbs"><span class="breadcrumb-section" id="where">All notes</span></div><div class="top-actions"><label class="search-box" for="search"><span aria-hidden="true">⌕</span><input id="search" type="search" aria-label="Search notes and links" placeholder="Search notes"><kbd>/</kbd></label><button class="button button-outline settings-button" id="profile" aria-label="Account settings">⚙<span> Settings</span></button><button class="button button-dark new-task" id="add" aria-label="New note" disabled><span aria-hidden="true">＋</span> New note</button></div></header><dialog id="profileDialog" aria-label="Account settings"><div class="row"><h2>Account</h2><button id="dismiss">Close</button></div></dialog><div id="error" role="alert"></div><main class="main-content"><div class="welcome"><h1 id="noteHeading">All notes<span class="full-stop">.</span></h1><p id="subline">Save a thought or keep a useful link.</p></div><section id="editor" hidden><form><h2 id="action">New note</h2><input id="title" aria-label="Title" placeholder="Title"><input id="url" aria-label="Link" placeholder="Link (optional)" inputmode="url"><textarea id="body" aria-label="Note" rows="5" placeholder="What do you want to remember?"></textarea><div class="row"><button class="primary" type="submit">Save note</button><button type="button" id="cancel">Cancel</button></div></form></section>
+<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffffff"><title>SimpleNotes</title><link rel="icon" href="/simpledo-icon-v3.svg"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><link rel="stylesheet" href="/styles.css?v=33"><link rel="stylesheet" href="/workspace.css?v=1"><style>
+#reading{display:inline-flex;border-radius:12px;padding:4px;background:#f4f4f4;margin:0 0 20px;gap:3px}
+#reading button{background:transparent;border:0;min-width:90px}
+#reading button[aria-pressed=true]{background:white;color:#176750;box-shadow:0 1px 4px #0002}
+#list .reading-state{background:#edf7f2;color:#19634c;border-radius:7px;padding:4px 8px;display:inline-block;margin-left:8px;font-weight:600}
+#list .row button{padding:9px 11px}
+#list .row button.read-toggle{margin-right:auto;color:#16634d;background:#eff8f3;border-color:#d6e9df}
+#list .row button.read-toggle:hover{background:#dff1e8}
+@media(max-width:650px){#list .row button,#reading button{min-height:44px}#list .row{gap:6px}}
+</style><body class="companion notes"><div id="account" aria-live="polite">Checking your SimpleDo account…</div><div id="privateApp" class="app-shell" hidden><aside class="sidebar" aria-label="Main navigation"><a href="/notes/" class="brand" aria-label="SimpleNotes home"><span class="brand-mark"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3H19V15L13 21H5ZM13 21V15H19M9 8H15M9 12H12"/></svg></span><span class="brand-text"><strong>simplenotes<span class="brand-dot">.</span></strong></span></a><nav class="nav-list" id="views" aria-label="Views"></nav><nav class="app-picker" aria-label="Switch apps"><span class="sidebar-label">APPS</span><a aria-label="SimpleDo" style="--accent:#4578c9" href="/index.html#planner"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12L10 18 21 5"/></svg><span><span class="prefix">Simple</span>Do</span></a><a aria-label="SimpleNotes" style="--accent:#167565" aria-current="page" href="/notes/"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3H19V15L13 21H5ZM13 21V15H19M9 8H15M9 12H12"/></svg><span><span class="prefix">Simple</span>Notes</span></a><a aria-label="SimpleLife" style="--accent:#be3565" href="/life/"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18H22M5 15A7 7 0 0 1 19 15M12 2V5M2 6L4 8M20 8L22 6M7 22H17"/></svg><span><span class="prefix">Simple</span>Life</span></a></nav><div class="sidebar-spacer"></div></aside><div class="content"><header class="topbar"><div class="breadcrumbs"><span class="breadcrumb-section" id="where">All notes</span></div><div class="top-actions"><label class="search-box" for="search"><span aria-hidden="true">⌕</span><input id="search" type="search" aria-label="Search notes and links" placeholder="Search notes"><kbd>/</kbd></label><button class="button button-outline settings-button" id="profile" aria-label="Account settings">⚙<span> Settings</span></button><button class="button button-dark new-task" id="add" aria-label="New note" disabled><span aria-hidden="true">＋</span> New note</button></div></header><dialog id="profileDialog" aria-label="Account settings"><div class="row"><h2>Account</h2><button id="dismiss">Close</button></div></dialog><div id="error" role="alert"></div><main class="main-content"><div class="welcome"><h1 id="noteHeading">All notes<span class="full-stop">.</span></h1><p id="subline">Save a thought or keep a useful link.</p></div><div id="reading" hidden role="group" aria-label="Reading status"><button id="unread">Unread</button><button id="finished">Read</button></div><section id="editor" hidden><form><h2 id="action">New note</h2><input id="title" aria-label="Title" placeholder="Title"><input id="url" aria-label="Link" placeholder="Link (optional)" inputmode="url"><textarea id="body" aria-label="Note" rows="5" placeholder="What do you want to remember?"></textarea><div class="row"><button class="primary" type="submit">Save note</button><button type="button" id="cancel">Cancel</button></div></form></section>
 <p id="msg" role="status">Opening your notes…</p><div id="list"></div></main></div>
 </div><script>
 window.openSimple=function(storage){
@@ -10,54 +19,94 @@ profileBox.append(document.getElementById('account'))
 document.getElementById('profile').onclick=()=>profileBox.showModal()
 document.getElementById('dismiss').onclick=()=>profileBox.close()
 if(window.deviceOnly)document.getElementById('profile').insertAdjacentHTML('beforebegin','<small>Device only</small>')
-let view=0
-const labels=['All notes','Links','Text notes']
+function isArticle(n){
+ return !!n?.url&&(n.readLater===true||/^[^\n]+ · (?:Work|Life|Good news)\n\n\S/.test(n.body||''))
+}
+let view=0,finished=false
+const routes=['','#links','#text','#read-later']
+function route(){view=location.hash==='#read'?3:Math.max(0,routes.indexOf(location.hash));finished=location.hash==='#read'}
+route()
+const labels=['All notes','Links','Text notes','Read Later']
+function matches(n,i){return i===0||i===1&&!!n.url||i===2&&!n.url||i===3&&isArticle(n)&&!!n.readAt===finished}
+function select(i,read=false){
+ if(busy||!$('editor').hidden)return
+ view=i;finished=read;history.replaceState(null,'',location.pathname+location.search+(read?'#read':routes[i]))
+ $('search').value='';draw()
+}
+window.addEventListener('hashchange',()=>{if($('editor').hidden){route();draw()}})
+$('unread').onclick=()=>select(3)
+$('finished').onclick=()=>select(3,true)
+function updateNote(old,fields){
+ const result={...old,...fields}
+ if(isArticle(old))result.readLater=true
+ return result
+}
+function toggleReading(n){return {...n,readLater:true,readAt:n.readAt?null:Date.now()}}
 function draw(){
  $('views').replaceChildren()
  labels.forEach((name,i)=>{
  const b=document.createElement('button');b.className='nav-item'+(i===view?' active':'')
  if(i===view)b.setAttribute('aria-current','page')
- b.innerHTML='<span class="nav-icon" aria-hidden="true">'+['▤','↗','▱'][i]+'</span>'+name+'<span class="nav-count">'+entries.filter(n=>!i||Boolean(n.url)===(i===1)).length+'</span>'
- b.onclick=()=>{if(!$('editor').hidden)return;view=i;draw()}
+ b.innerHTML='<span class="nav-icon" aria-hidden="true">'+['▤','↗','▱','▥'][i]+'</span>'+name+'<span class="nav-count">'+entries.filter(n=>i===3?isArticle(n)&&!n.readAt:matches(n,i)).length+'</span>'
+ b.onclick=()=>select(i)
  $('views').append(b)
  })
  $('where').textContent=labels[view];$('noteHeading').firstChild.textContent=labels[view]
- $('subline').textContent=['Save a thought or keep a useful link.','Your saved websites and articles.','Your notes without web links.'][view]
+ $('subline').textContent=['Save a thought or keep a useful link.','Your saved websites and articles.','Your notes without web links.','Articles saved from SimpleLife.'][view]
+ $('reading').hidden=view!==3||!$('editor').hidden
+ for(const [id,read] of [['unread',false],['finished',true]]){
+  const btn=$(id);btn.setAttribute('aria-pressed',String(finished===read))
+  btn.textContent=(read?'Read':'Unread')+' ('+entries.filter(n=>isArticle(n)&&!!n.readAt===read).length+')'
+ }
 
 const q=$('search').value.trim().toLowerCase()
 $('list').replaceChildren()
 entries.forEach((n,i)=>{
-if(view&&Boolean(n.url)!==(view===1))return
+if(!matches(n,view))return
 if(![n.title,n.url,n.body].join(' ').toLowerCase().includes(q))return
 let card=document.createElement('section')
 function el(k,v){let x=document.createElement(k);x.textContent=v;card.append(x);return x}
 el('small',new Date(n.time).toLocaleDateString('en-GB',{dateStyle:'medium'}))
+if(isArticle(n))el('small',n.readAt?'✓ Read':'Read Later').className='reading-state'
 el('h2',n.title||n.body.split('\n')[0].slice(0,60)||'Saved link')
 if(n.url&&/^https?:\/\//i.test(n.url)){let a=el('a',n.url+' ↗');a.href=n.url;a.target='_blank';a.rel='noopener noreferrer'}
 if(n.body)el('p',n.body)
 let bar=el('div','');bar.className='row'
+if(isArticle(n)){
+ const toggle=el('button',n.readAt?'Mark as unread':'Mark as read')
+ toggle.className='read-toggle'
+ toggle.onclick=()=>{if(!busy&&$('editor').hidden)save(entries.map(x=>x===n?toggleReading(x):x),n.readAt?'Moved to Unread':'Marked as read')}
+ bar.append(toggle)
+}
 let edit=el('button','Edit'),del=el('button','Delete');bar.append(edit,del)
 edit.onclick=()=>openForm(i);del.onclick=()=>{if(!busy&&$('editor').hidden&&confirm('Delete this note?'))save(entries.filter((_,j)=>i!==j))}
 $('list').append(card)})
 if(!$('list').childElementCount){
  const empty=document.createElement('div');empty.className='empty-note'
+ if(view===3&&!q){
+ const heading=document.createElement('h2'),hint=document.createElement('p')
+ heading.textContent=finished?'No finished articles yet':'Nothing waiting to be read'
+ hint.textContent=finished?'Mark an article as read to find it here.':'Save an article from Today’s Three in SimpleLife to add it here.'
+ const link=document.createElement('a');link.href=finished?'#read-later':'/life/#three';link.textContent=finished?'View unread articles':'Open SimpleLife →'
+ empty.append(heading,hint,link);$('list').append(empty);return
+ }
  empty.innerHTML='<h2>'+(q?'No matching notes':['Your first note','No saved links yet','No text notes yet'][view])+'</h2><p>'+(q?'Try a different search.':'Keep your ideas and reading list together.')+'</p><button class="primary">'+(q?'Clear search':'＋ New note')+'</button>'
  empty.querySelector('button').onclick=()=>{if(q){$('search').value='';draw()}else openForm(null)}
  $('list').append(empty)
 }}
-function openForm(i){if(busy||!$('editor').hidden)return;editing=i;$('views').querySelectorAll('button').forEach(b=>b.disabled=true);$('editor').hidden=false;$('list').hidden=true;$('add').disabled=true;$('action').textContent=i==null?'New note':'Edit note'
+function openForm(i){if(busy||!$('editor').hidden)return;editing=i;$('reading').hidden=true;$('views').querySelectorAll('button').forEach(b=>b.disabled=true);$('editor').hidden=false;$('list').hidden=true;$('add').disabled=true;$('action').textContent=i==null?'New note':'Edit note'
 for(let k of ['title','url','body'])$(k).value=entries[i]?.[k]||''
 $('title').focus()}
-function closeForm(){$('views').querySelectorAll('button').forEach(b=>b.disabled=false);form.reset();$('editor').hidden=true;$('list').hidden=false;$('add').disabled=false;$('msg').textContent=''}
-async function save(next){if(busy)return;busy=true;delete $('msg').dataset.saved;$('msg').textContent='Saving…';form.querySelectorAll('input,textarea,button').forEach(x=>x.disabled=true)
-try{let x=await api(next);rev=x.rev;entries=next;if(view&&next.length&&Boolean(next[0].url)!==(view===1))view=0;closeForm();$('search').value='';draw();$('msg').dataset.saved='true';$('msg').textContent='Saved';setTimeout(()=>{if($('msg').textContent==='Saved')$('msg').textContent=''},1800)}
+function closeForm(){$('reading').hidden=view!==3;$('views').querySelectorAll('button').forEach(b=>b.disabled=false);form.reset();$('editor').hidden=true;$('list').hidden=false;$('add').disabled=false;$('msg').textContent=''}
+async function save(next,notice='Saved'){if(busy)return;busy=true;delete $('msg').dataset.saved;$('msg').textContent='Saving…';form.querySelectorAll('input,textarea,button').forEach(x=>x.disabled=true)
+try{let x=await api(next);rev=x.rev;entries=next;const wasEditing=!$('editor').hidden;closeForm();if(wasEditing){$('search').value='';if(!matches(next[0],view))select(0)}draw();$('msg').dataset.saved='true';$('msg').textContent=notice;setTimeout(()=>{if($('msg').textContent===notice)$('msg').textContent=''},1800)}
 catch(e){$('msg').textContent=e===409?'Notes changed elsewhere. Copy your edits and reload before saving.':'Could not save. Check your connection and try again.'}
 finally{busy=false;form.querySelectorAll('input,textarea,button').forEach(x=>x.disabled=false)}}
 form.onsubmit=e=>{e.preventDefault()
 let title=$('title').value.trim(),body=$('body').value.trim(),url=$('url').value.trim()
 if(!title&&!body&&!url)return $('msg').textContent='Add a title, note or link.'
 if(url){try{let u=new URL(/^[a-z]+:/i.test(url)?url:'https://'+url);if(!['https:','http:'].includes(u.protocol))throw Error();url=u.href}catch{return $('msg').textContent='Enter a valid web address.'}}
-save([{title,body,url,time:Date.now()},...entries.filter((_,j)=>j!==editing)])}
+save([updateNote(entries[editing],{title,body,url,time:Date.now()}),...entries.filter((_,j)=>j!==editing)])}
 $('cancel').onclick=closeForm;$('add').onclick=()=>openForm(null);$('search').oninput=draw
 document.addEventListener('keydown',e=>{if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target.matches('input,textarea,select')&&!profileBox.open){e.preventDefault();$('search').focus()}})
 document.addEventListener('visibilitychange',async()=>{

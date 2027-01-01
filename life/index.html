@@ -40,7 +40,10 @@ function articleKey(raw){
   return u.href
  }catch{return null}
 }
-function savedKeys(notes){return new Set(notes.map(n=>articleKey(n?.url)).filter(Boolean))}
+function isArticle(n){
+ return !!n?.url&&(n.readLater===true||/^[^\n]+ · (?:Work|Life|Good news)\n\n\S/.test(n.body||''))
+}
+function savedKeys(notes){return new Set(notes.filter(isArticle).map(n=>articleKey(n.url)).filter(Boolean))}
 async function addToNotes(item){
  const key=articleKey(item.url)
  if(!key||!key.startsWith('https://'))throw Error('Invalid link')
@@ -48,8 +51,10 @@ async function addToNotes(item){
   const {rev,data:notes}=await notesApi()
   if(!Array.isArray(notes))throw Error('Invalid notes')
   if(savedKeys(notes).has(key))return
-  const note={title:item.title,url:item.url,body:item.source+' · '+item.category+'\n\n'+item.summary,time:Date.now()}
-  try{await notesApi({rev,data:[note,...notes]});return}
+  const index=notes.findIndex(n=>articleKey(n?.url)===key)
+  const note={readLater:true,readAt:null,title:item.title,url:item.url,body:item.source+' · '+item.category+'\n\n'+item.summary,time:Date.now()}
+  const next=index<0?[note,...notes]:notes.map((n,i)=>i===index?{...n,readLater:true,readAt:null}:n)
+  try{await notesApi({rev,data:next});return}
   catch(error){if(error!==409||i===3)throw error}
  }
 }
@@ -61,7 +66,7 @@ function paintButtons(){
   const label=saved?'✓ Saved to SimpleNotes':pending?'Saving…':failures.has(key)?'Retry save':'Save to SimpleNotes'
   b.textContent=label;b.disabled=saved||pending;b.classList.toggle('is-saved',saved)
   b.setAttribute('aria-label',label+' — '+card.querySelector('strong').textContent.replace(' ↗',''))
-  card.querySelector('[role=status]').textContent=saved?'Saved in SimpleNotes under Links.':failures.get(key)||''
+  card.querySelector('[role=status]').textContent=saved?'Saved to your SimpleNotes reading list.':failures.get(key)||''
  })
 }
 async function checkNotes(){
@@ -84,7 +89,9 @@ function renderArticles(){
  const head=document.createElement('div');head.className='row'
  const h=document.createElement('h2');h.textContent=edition.date===today()?'Today’s Three':'Latest reads'
  const label=document.createElement('small');label.textContent=pretty(edition.date)
- head.append(h,label);root.replaceChildren(head)
+ const reading=document.createElement('a');reading.href='/notes/#read-later';reading.textContent='Read Later →';reading.style.cssText='color:#176d59;font-size:13px;font-weight:600'
+ reading.onclick=async e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();if(dirty&&!busy)await sync();while(busy||saving.size)await new Promise(r=>setTimeout(r,60));if(!dirty)location.assign(reading.href);else $('error').scrollIntoView()}
+ head.append(h,label,reading);root.replaceChildren(head)
  const cards=document.createElement('div');cards.className='stories'
  for(const item of edition.items){
   const a=document.createElement('a');a.href=item.url;a.target='_blank';a.rel='noopener noreferrer'
