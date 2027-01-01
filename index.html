@@ -39,6 +39,7 @@
   <script src="./capture-ui.js?v=15" defer></script>
   <script src="./daily.js?v=17" defer></script>
   <script src="./app.js?v=28" defer></script>
+  <link rel="stylesheet" href="/workspace.css?v=1">
 </head>
 <body>
   <div class="app-shell">
@@ -54,6 +55,7 @@
         <button class="nav-item" type="button" data-nav="one-task"><span class="nav-icon" aria-hidden="true">◎</span> One task <span class="nav-arrow" aria-hidden="true">›</span></button>
         <button class="nav-item" type="button" data-nav="snapshot"><span class="nav-icon" aria-hidden="true">▥</span> Snapshot <span class="nav-arrow" aria-hidden="true">›</span></button>
       </nav>
+      <nav class="app-picker" aria-label="Switch apps"><span class="sidebar-label">APPS</span><a aria-label="SimpleDo" style="--accent:#4578c9" aria-current="page" href="/index.html#planner"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12L10 18 21 5"/></svg><span><span class="prefix">Simple</span>Do</span></a><a aria-label="SimpleNotes" style="--accent:#167565" href="/notes/"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3H19V15L13 21H5ZM13 21V15H19M9 8H15M9 12H12"/></svg><span><span class="prefix">Simple</span>Notes</span></a><a aria-label="SimpleLife" style="--accent:#be3565" href="/life/"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18H22M5 15A7 7 0 0 1 19 15M12 2V5M2 6L4 8M20 8L22 6M7 22H17"/></svg><span><span class="prefix">Simple</span>Life</span></a></nav>
       <div class="sidebar-spacer"></div>
       <div class="sidebar-footer"><span class="version">v0.20</span></div>
     </aside>
@@ -64,7 +66,7 @@
         <div class="top-actions">
           <label class="search-box" for="searchInput"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search tasks" autocomplete="off" aria-label="Search tasks"><kbd>/</kbd></label>
           <span class="sync-status" id="syncStatus" role="status" aria-live="polite">Saved locally</span>
-          <a class="button button-outline" href="/apps/">All apps</a>
+
           <button type="button" class="button button-outline settings-button" id="settingsButton" aria-label="Settings">⚙<span> Settings</span></button>
           <button type="button" class="global-focus-button" id="globalFocusButton" hidden aria-label="Return to focus timer"><span aria-hidden="true">◷</span> <span id="globalFocusTime">25:00</span></button>
           <button type="button" class="button button-dark new-task" id="newTaskButton"><span aria-hidden="true">＋</span> New task</button>

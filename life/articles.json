@@ -1,0 +1,27 @@
+{
+  "date": "2027-01-01",
+  "items": [
+    {
+      "category": "Work",
+      "source": "blooloop",
+      "title": "Turning an evening show into a day out",
+      "summary": "How Kynren built a daytime attraction around live storytelling in County Durham.",
+      "url": "https://blooloop.com/news/kynren-storied-lands-open"
+    },
+    {
+      "category": "Life",
+      "source": "The Guardian",
+      "title": "Putting the phone down at home",
+      "summary": "One parent’s account of what changed when she took a break from social media.",
+      "url": "https://www.theguardian.com/lifeandstyle/2026/jul/06/the-one-change-that-worked-i-banned-myself-from-social-media-and-my-children-have-never-been-happier"
+    },
+    {
+      "category": "Good news",
+      "source": "Positive News",
+      "title": "The birds returning to Knepp",
+      "summary": "A look at what two decades of rewilding have done for a Sussex farm.",
+      "url": "https://www.positive.news/environment/how-a-dysfunctional-english-farm-became-a-biodiversity-hotspot/"
+    }
+  ],
+  "history": []
+}
