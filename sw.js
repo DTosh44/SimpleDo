@@ -1,7 +1,7 @@
 /* Cache only the app shell, never auth requests, tokens, backups or cloud data. */
-const CACHE = 'simpledo-shell-v39';
+const CACHE = 'simpledo-shell-v40';
 const FILES = ['./', './apps/', './index.html', './styles.css?v=33', './data.js?v=15', './completion.js?v=4', './config.js?v=10',
-  './vendor/supabase.js', './capacity.js?v=13', './tags.js?v=15', './tag-ui.js?v=19', './calendar.js?v=13', './planning.js?v=13', './cloud.js?v=16', './app.js?v=28', './favicon.ico?v=3', './simpledo-icon-v3.svg', './snapshot.js?v=16', './capture.js?v=17', './capture-ui.js?v=15', './daily.js?v=17',
+  './vendor/supabase.js', './capacity.js?v=13', './tags.js?v=15', './tag-ui.js?v=19', './calendar.js?v=13', './planning.js?v=13', './cloud.js?v=17', './app.js?v=28', './favicon.ico?v=3', './simpledo-icon-v3.svg', './snapshot.js?v=16', './capture.js?v=17', './capture-ui.js?v=15', './daily.js?v=17',
   './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)).then(() => self.skipWaiting()));
@@ -12,6 +12,7 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
   if (event.request.method !== 'GET' || url.origin !== self.location.origin) return;
+  if (url.pathname.startsWith('/life/') || url.pathname.startsWith('/notes/')) return;
   const shell = new URL('./index.html', self.location).href;
   const known = FILES.map(file => new URL(file, self.location).href);
   if (event.request.mode !== 'navigate' && !known.includes(url.href)) return;

@@ -33,6 +33,7 @@
           const claims = JSON.parse(atob(config.supabasePublicKey.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
           if (claims.role !== 'anon') throw new Error('Only the public anon key may be used.');
         }
+        this.suiteCallback=pageUrl.searchParams.has('code');
         this.client = root.supabase.createClient(url.href.replace(/\/$/, ''), config.supabasePublicKey, {
           auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'pkce' }
         });
@@ -81,7 +82,15 @@
       this.$('signOut').hidden = !user;
       this.$('mergeAccount').hidden = !user || this.allowed;
       this.$('accountMessage').textContent = user ? 'Signed in as ' + user.email : 'Use SimpleDo locally, or sign in with an email link.';
-      if (user) this.schedule(); else this.status('Saved locally');
+      if (user) this.schedule();
+      if(user && this.suiteCallback){
+        this.suiteCallback=false;
+        try {
+          const pending=JSON.parse(localStorage.getItem('simple.login.pending'));
+          localStorage.removeItem('simple.login.pending');
+          if(pending && ['apps','life','notes'].includes(pending.app) && Math.abs(Date.now()-pending.time)<3600000) location.replace('/'+pending.app+'/');
+        }catch{}
+      } else this.status('Saved locally');
       // Remove auth callback parameters after the SDK has exchanged the code.
       if (session && new URL(location.href).searchParams.has('code')) {
         const url = new URL(location.href); url.searchParams.delete('code'); history.replaceState({}, '', url);
@@ -91,7 +100,8 @@
       const button = this.$('signInForm').querySelector('button'); button.disabled = true;
       this.$('accountError').textContent = '';
       try {
-        const redirect = new URL(location.href); redirect.search = ''; redirect.hash = '';
+        try {localStorage.removeItem('simple.login.pending')} catch {}
+        const redirect = new URL(location.href); redirect.search = ''; redirect.hash = ''; if(redirect.hostname==='simpledo.co.uk')redirect.pathname='/';
         const {error} = await this.client.auth.signInWithOtp({ email: this.$('accountEmail').value.trim(),
           options: { emailRedirectTo: redirect.href, shouldCreateUser: true } });
         if (error) throw error;
