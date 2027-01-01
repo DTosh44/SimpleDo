@@ -1632,6 +1632,20 @@
   wireEvents();
   capture = new SimpleDoCaptureUI.Controller({catalog:()=>tagCatalog, add:captureTasks, notify});
   setView("planner");
+  function importNoteDraft(user){
+    if(!user||location.hash!=='#note-task'||!storageReady)return;
+    try{
+      const draft=JSON.parse(sessionStorage.getItem('simple.taskDraft'));
+      if(!draft||draft.owner!==user.id||Date.now()-draft.time>600000||typeof draft.title!=='string'||typeof draft.notes!=='string')return;
+      if(store.state.owner&&store.state.owner!==user.id){notify('Check your account in Settings before importing this note.');return;}
+      setView('inbox');openTask(null,null);
+      els.taskTitle.value=draft.title.slice(0,180);
+      els.taskNotes.value=draft.notes.slice(0,2000);
+      els.taskTitle.dispatchEvent(new Event('input'));
+      sessionStorage.removeItem('simple.taskDraft');
+      history.replaceState(null,'',location.pathname+'#inbox');
+    }catch{notify('Unable to prepare the task. Your note is still in SimpleNotes.')}
+  }
   const captureShortcut = new URLSearchParams(location.search).get('capture');
   if (storageReady && ['type','speak','scan'].includes(captureShortcut)) {
     setView('inbox');
@@ -1649,7 +1663,7 @@
       if(['planner','inbox'].includes(activeView))renderInbox();
     },
     tagsChanged() { tagUI.refresh(); render(); },
-    accountChanged: (client, user) => { planning?.account(client, user); capture?.account(client, user); },
+    accountChanged: (client, user) => { planning?.account(client, user); capture?.account(client, user); if(user&&location.hash==='#note-task')setTimeout(()=>importNoteDraft(user),0); },
     changed(next) {
       if (saveFailed) return;
       tasks = next;

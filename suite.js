@@ -34,7 +34,7 @@
    const result=await client.auth.getSession();if(result.error)throw result.error;
    if(!result.data.session){owner=null;login();return}
    const {data:{user},error}=await client.auth.getUser();if(error||!user)throw Error();
-   owner=user.id;
+   owner=user.id;if(app==="notes")window.notesOwner=owner;
    show('Signed in as '+user.email+' ');
    if(!hub)link('All apps','/apps/');
    const logout=document.createElement('button');logout.textContent='Sign out';box.append(logout);

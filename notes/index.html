@@ -7,7 +7,61 @@
 #list .row button.read-toggle{margin-right:auto;color:#16634d;background:#eff8f3;border-color:#d6e9df}
 #list .row button.read-toggle:hover{background:#dff1e8}
 @media(max-width:650px){#list .row button,#reading button{min-height:44px}#list .row{gap:6px}}
-</style><body class="companion notes"><div id="account" aria-live="polite">Checking your SimpleDo account…</div><div id="privateApp" class="app-shell" hidden><aside class="sidebar" aria-label="Main navigation"><a href="/notes/" class="brand" aria-label="SimpleNotes home"><span class="brand-mark"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3H19V15L13 21H5ZM13 21V15H19M9 8H15M9 12H12"/></svg></span><span class="brand-text"><strong>simplenotes<span class="brand-dot">.</span></strong></span></a><nav class="nav-list" id="views" aria-label="Views"></nav><nav class="app-picker" aria-label="Switch apps"><span class="sidebar-label">APPS</span><a aria-label="SimpleDo" style="--accent:#4578c9" href="/index.html#planner"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12L10 18 21 5"/></svg><span><span class="prefix">Simple</span>Do</span></a><a aria-label="SimpleNotes" style="--accent:#167565" aria-current="page" href="/notes/"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3H19V15L13 21H5ZM13 21V15H19M9 8H15M9 12H12"/></svg><span><span class="prefix">Simple</span>Notes</span></a><a aria-label="SimpleLife" style="--accent:#be3565" href="/life/"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18H22M5 15A7 7 0 0 1 19 15M12 2V5M2 6L4 8M20 8L22 6M7 22H17"/></svg><span><span class="prefix">Simple</span>Life</span></a></nav><div class="sidebar-spacer"></div></aside><div class="content"><header class="topbar"><div class="breadcrumbs"><span class="breadcrumb-section" id="where">All notes</span></div><div class="top-actions"><label class="search-box" for="search"><span aria-hidden="true">⌕</span><input id="search" type="search" aria-label="Search notes and links" placeholder="Search notes"><kbd>/</kbd></label><button class="button button-outline settings-button" id="profile" aria-label="Account settings">⚙<span> Settings</span></button><button class="button button-dark new-task" id="add" aria-label="New note" disabled><span aria-hidden="true">＋</span> New note</button></div></header><dialog id="profileDialog" aria-label="Account settings"><div class="row"><h2>Account</h2><button id="dismiss">Close</button></div></dialog><div id="error" role="alert"></div><main class="main-content"><div class="welcome"><h1 id="noteHeading">All notes<span class="full-stop">.</span></h1><p id="subline">Save a thought or keep a useful link.</p></div><div id="reading" hidden role="group" aria-label="Reading status"><button id="unread">Unread</button><button id="finished">Read</button></div><section id="editor" hidden><form><h2 id="action">New note</h2><input id="title" aria-label="Title" placeholder="Title"><input id="url" aria-label="Link" placeholder="Link (optional)" inputmode="url"><textarea id="body" aria-label="Note" rows="5" placeholder="What do you want to remember?"></textarea><div class="row"><button class="primary" type="submit">Save note</button><button type="button" id="cancel">Cancel</button></div></form></section>
+</style><style>
+.companion .article-tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:14px}
+.article-tags>div:not([hidden]){display:contents}
+.companion main .article-tags .topic,#three .story .article-tags button.more-tags,.companion main .article-tags button.more-tags{display:inline-flex;align-items:center;font-size:12px;line-height:1.35;font-weight:600;min-height:29px;white-space:normal;overflow-wrap:anywhere;text-align:left;max-width:100%;margin:0;background:#eef6f3;color:#216957;padding:5px 9px;border:0;border-radius:8px}
+.companion main .article-tags button.topic:hover{background:#d5eee5}
+#three .story .article-tags .topic{background:#f4f4f6;color:#51515e}
+#three .story .article-tags button.more-tags,.companion main .article-tags button.more-tags{background:transparent;color:#525252;text-decoration:underline;text-underline-offset:3px}
+#three .story .article-tags button.more-tags::before{display:none}
+.companion #activeTag{margin:0 0 14px;max-width:100%;overflow-wrap:anywhere;color:#12614d}
+@media(max-width:650px){.companion main .article-tags button.topic,.companion main .article-tags button.more-tags,#three .story .article-tags button.more-tags{min-height:36px}}
+</style><style>
+#tools.row{justify-content:flex-start;margin:0 0 18px;gap:8px}
+#tools #activeTag{margin:0}
+#tools button[aria-pressed=true],#list .due{background:#fff6df;color:#84560c}
+#menuOptions{display:grid;gap:6px;margin-top:16px}
+#menuOptions button{text-align:left;justify-content:flex-start;border:0;font-size:14px;padding:12px}
+#menuOptions button:last-child{color:#a12936}
+#reminderBox input{padding:10px;border:1px solid #ccc;width:100%;border-radius:8px;margin:10px 0 16px}
+#reminderBox p,.help{line-height:1.6;color:#606060}
+.help{margin:16px 0;overflow-wrap:anywhere;font-size:13px}
+.help summary{cursor:pointer}
+#voiceInfo:empty,#msg:empty{display:none}
+#editor #readChoice{margin:10px 0;display:flex;align-items:center;gap:6px}
+#editor #readFlag{width:18px;height:18px;accent-color:#167565}
+#list section.pinned{border-color:#a8cfbf}#list section.overdue{border-color:#dcb868}
+#list .note-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#list .note-meta small{margin:0}
+#list .note-meta .pin{color:#73559b;background:#f5f0ff}
+#list .note-meta .due{background:#fff6df}
+#list .row{gap:6px}
+#list .row button{padding:9px}
+#list .row button:last-child{margin-left:auto}
+#list a.bookmark,#preview a.bookmark{display:flex;align-items:center;gap:12px;text-decoration:none;color:#222;background:#fafafa;border:1px solid #eee;border-radius:12px;padding:12px;min-width:0;margin:12px 0}
+.bookmark:hover strong{text-decoration:underline}
+.bookmark img,.siteTile{width:58px;height:58px;flex:none;border-radius:8px;object-fit:cover}
+.siteTile{font-size:22px;font-weight:700;display:grid;place-items:center;background:#e4f1ee;color:#18634e}
+.bookmark>div{display:grid;min-width:0;gap:4px}
+.bookmark strong,.bookmark span{overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;line-height:1.4}
+.bookmark span{font-size:12px;color:#666}
+#rediscover{background:#f2f7f5;padding:16px 18px;border-radius:14px;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;overflow-wrap:anywhere}
+#rediscover strong{display:block;margin-top:6px}
+#rediscover>div{min-width:0;flex:1}
+#rediscover small{color:#276754}
+@media(max-width:860px){.notes .sidebar .nav-list{overflow-x:auto;justify-content:flex-start;flex-wrap:nowrap}.notes .nav-item{min-width:max-content}}
+@media(max-width:400px){.notes .sidebar .nav-item{font-size:10.5px;padding-inline:5px}}
+</style><link rel="manifest" href="/notes/manifest.webmanifest"><body class="companion notes"><div id="account" aria-live="polite">Checking your SimpleDo account…</div><div id="privateApp" class="app-shell" hidden><aside class="sidebar" aria-label="Main navigation"><a href="/notes/" class="brand" aria-label="SimpleNotes home"><span class="brand-mark"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3H19V15L13 21H5ZM13 21V15H19M9 8H15M9 12H12"/></svg></span><span class="brand-text"><strong>simplenotes<span class="brand-dot">.</span></strong></span></a><nav class="nav-list" id="views" aria-label="Views"></nav><nav class="app-picker" aria-label="Switch apps"><span class="sidebar-label">APPS</span><a aria-label="SimpleDo" style="--accent:#4578c9" href="/index.html#planner"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12L10 18 21 5"/></svg><span><span class="prefix">Simple</span>Do</span></a><a aria-label="SimpleNotes" style="--accent:#167565" aria-current="page" href="/notes/"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3H19V15L13 21H5ZM13 21V15H19M9 8H15M9 12H12"/></svg><span><span class="prefix">Simple</span>Notes</span></a><a aria-label="SimpleLife" style="--accent:#be3565" href="/life/"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18H22M5 15A7 7 0 0 1 19 15M12 2V5M2 6L4 8M20 8L22 6M7 22H17"/></svg><span><span class="prefix">Simple</span>Life</span></a></nav><div class="sidebar-spacer"></div></aside><div class="content"><header class="topbar"><div class="breadcrumbs"><span class="breadcrumb-section" id="where">All notes</span></div><div class="top-actions"><label class="search-box" for="search"><span aria-hidden="true">⌕</span><input id="search" type="search" aria-label="Search notes and links" placeholder="Search notes or tags"><kbd>/</kbd></label><button class="button button-outline settings-button" id="profile" aria-label="Account settings">⚙<span> Settings</span></button><button class="button button-dark new-task" id="add" aria-label="New note" disabled><span aria-hidden="true">＋</span> New note</button></div></header><dialog id="profileDialog" aria-label="Account settings"><div class="row"><h2>Account</h2><button id="dismiss">Close</button></div></dialog><div id="error" role="alert"></div><main class="main-content"><div class="welcome"><h1 id="noteHeading">All notes<span class="full-stop">.</span></h1><p id="subline">Save a thought or keep a useful link.</p></div><div id="reading" hidden role="group" aria-label="Reading status"><button id="unread">Unread</button><button id="finished">Read</button></div><div id="tools" class="row"><button type="button" id="quick">＋ Quick capture</button><button type="button" id="dueFilter">Reminders</button><button type="button" id="activeTag" hidden></button></div>
+<div id="rediscover" hidden></div>
+<dialog id="actions" aria-labelledby="menuLabel"><div class="row"><h2 id="menuLabel">Note actions</h2><button id="exitMenu">Close</button></div><div id="menuOptions"></div></dialog>
+<dialog id="reminderBox" aria-labelledby="reminderTitle"><h2 id="reminderTitle">Remind me</h2><p>This note will appear at the top of All notes on the date you choose. Open SimpleNotes to see it.</p><input type="date" aria-label="Reminder date" id="reminderDate" required><div class="row"><button id="setReminder" class="primary">Save reminder</button><button id="clearReminder">Remove</button><button id="cancelReminder">Cancel</button></div></dialog>
+<section id="editor" hidden><form><h2 id="action">New note</h2><input id="title" aria-label="Title" placeholder="Title"><input id="url" aria-label="Link" placeholder="Link (optional)" inputmode="url"><textarea id="body" aria-label="Note" rows="5" placeholder="What do you want to remember?"></textarea><div class="row"><button type="button" id="paste">Paste</button><button type="button" id="speak">Dictate</button></div><p id="voiceInfo" role="status"></p>
+<div id="preview" hidden></div>
+<label id="readChoice" hidden><input type="checkbox" id="readFlag"> Add to Read Later</label>
+<details class="help"><summary>Save from your phone’s Share menu</summary>
+<p>On iPhone, create a shortcut in Shortcuts. In its details, enable Show in Share Sheet and accept URLs. Add URL Encode with Shortcut Input, then a Text action containing the address below followed immediately by the URL Encoded Text variable. Finish with Open URLs. Name it Save to SimpleNotes.</p><code>https://simpledo.co.uk/notes/#capture=</code>
+<p>Share a link to the shortcut in Safari, then tap Save note. Use the same browser where you signed in. On devices with web share target support, install SimpleNotes and choose it from Share.</p></details><div class="row"><button class="primary" type="submit">Save note</button><button type="button" id="cancel">Cancel</button></div></form></section>
 <p id="msg" role="status">Opening your notes…</p><div id="list"></div></main></div>
 </div><script>
 window.openSimple=function(storage){
@@ -20,99 +74,337 @@ document.getElementById('profile').onclick=()=>profileBox.showModal()
 document.getElementById('dismiss').onclick=()=>profileBox.close()
 if(window.deviceOnly)document.getElementById('profile').insertAdjacentHTML('beforebegin','<small>Device only</small>')
 function isArticle(n){
- return !!n?.url&&(n.readLater===true||/^[^\n]+ · (?:Work|Life|Good news)\n\n\S/.test(n.body||''))
+ return !!n?.url&&(n.readLater===true||n.readLater!==false&&/^[^\n]+ · (?:Work|Life|Good news)\n\n\S/.test(n.body||''))
 }
-let view=0,finished=false
-const routes=['','#links','#text','#read-later']
-function route(){view=location.hash==='#read'?3:Math.max(0,routes.indexOf(location.hash));finished=location.hash==='#read'}
-route()
-const labels=['All notes','Links','Text notes','Read Later']
-function matches(n,i){return i===0||i===1&&!!n.url||i===2&&!n.url||i===3&&isArticle(n)&&!!n.readAt===finished}
-function select(i,read=false){
- if(busy||!$('editor').hidden)return
- view=i;finished=read;history.replaceState(null,'',location.pathname+location.search+(read?'#read':routes[i]))
- $('search').value='';draw()
+function cleanTags(list){
+ const unique=new Map()
+ for(const value of list){
+  if(typeof value!=='string')continue
+  const tag=value.trim().replace(/^#+/,'').replace(/\s+/g,' ').trim()
+  if(tag&&!unique.has(tag.toLowerCase()))unique.set(tag.toLowerCase(),tag)
+ }
+ return [...unique.values()]
 }
-window.addEventListener('hashchange',()=>{if($('editor').hidden){route();draw()}})
-$('unread').onclick=()=>select(3)
-$('finished').onclick=()=>select(3,true)
+function tagChips(tags,filter){
+ const group=document.createElement('div');group.className='article-tags'
+ const extras=document.createElement('div');extras.hidden=true
+ tags.forEach((tag,i)=>{
+  const chip=document.createElement(filter?'button':'span');chip.textContent=tag;chip.className='topic'
+  if(filter){chip.type='button';chip.onclick=()=>filter(tag);chip.title='Filter by '+tag}
+  ;(i<3?group:extras).append(chip)
+ })
+ if(tags.length>3){
+  const more=document.createElement('button');more.type='button';more.className='more-tags'
+  const label=()=>{more.textContent=extras.hidden?'+'+(tags.length-3)+' more':'Show fewer';more.setAttribute('aria-expanded',String(!extras.hidden))}
+  more.onclick=()=>{extras.hidden=!extras.hidden;label()};label();group.append(extras,more)
+ }
+ return group
+}
+function articleKey(raw){
+ try{
+  const u=new URL(raw)
+  u.hash=''
+  for(const k of [...u.searchParams.keys()])if(/^(utm_.*|gclid|fbclid)$/i.test(k))u.searchParams.delete(k)
+  u.pathname=u.pathname.replace(/\/+$/,'')
+  return u.href
+ }catch{return null}
+}
+
+const originalTopics=new Map([["https://blooloop.com/news/kynren-storied-lands-open",["Visitor attractions","Immersive storytelling","Live entertainment","Theme parks","Kynren","The Storied Lands","County Durham","North East England","Tourism","Visitor experience","Days out","History","Heritage tourism","Outdoor theatre","Live performance","Theatrical effects","Vikings","Medieval history","Equestrian stunts","Bird displays","Folklore","Lambton Worm","Attraction development","Work","blooloop"]],["https://www.theguardian.com/lifeandstyle/2026/jul/06/the-one-change-that-worked-i-banned-myself-from-social-media-and-my-children-have-never-been-happier",["Parenting","Screen time","Digital wellbeing","Family life","Social media","Smartphones","Children","Motherhood","Attention","Being present","Habits","Digital boundaries","Distraction","Stress","Rest","Emotional regulation","Work-life balance","Family time","Personal essays","Life","The Guardian"]],["https://www.positive.news/environment/how-a-dysfunctional-english-farm-became-a-biodiversity-hotspot",["Rewilding","Biodiversity","Wildlife conservation","Knepp","Sussex","Nature recovery","Farming","Habitat restoration","Ecology","Birds","Breeding birds","Butterflies","Dragonflies","Damselflies","Turtle doves","Nightingales","Species recovery","Land management","Isabella Tree","Charlie Burrell","Wilding","Ecological monitoring","Environment","England","Good news","Positive News"]]])
+function topicsFor(n){
+ if(!n.url)return []
+ const tags=Array.isArray(n.tags)?n.tags:[]
+ const source=(n.body||'').match(/^([^\n]+) · (Work|Life|Good news)\n\n/)
+ const extra=originalTopics.get(articleKey(n.url))||[]
+ let domain='',slug=''
+ try{const u=new URL(n.url);domain=u.hostname.replace(/^www\./,'');slug=decodeURIComponent(u.pathname).replace(/[-_/]/g,' ')}catch{}
+ const text=[n.title,n.body,n.preview?.title,n.preview?.description,slug].join(' ')
+ const suggested=['Marketing','Advertising','Leadership','Strategy','Storytelling','Branding','AI','Technology','Creativity','Productivity','Travel','Tourism','Family','Parenting','Children','Running','Fitness','Exercise','Wellbeing','Nature','Environment','Community','Design','Culture','Food','Music','Books','History','Science','Education','Social media','Theme parks','Customer experience','Visitor attractions','Business','Sales','Pricing','Research','Sustainability','Rewilding','Wildlife','Sport','Football','Photography','Art','Conservation','Habit','Mindfulness','Sleep','Work-life balance'].filter(t=>new RegExp('\\b'+t+'s?\\b','i').test(text))
+ return cleanTags([...tags,...extra,...suggested,...(source?[source[2],source[1]]:[]),domain])
+}
+
+const today=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/London'})
+const due=n=>!!n.remindOn&&n.remindOn<=today()
+const headline=n=>n.title||n.preview?.title||n.body?.split('\n')[0].slice(0,80)||host(n.url)||'Untitled'
+function host(raw){try{return new URL(raw).hostname.replace(/^www\./,'')}catch{return ''}}
+function normal(raw){
+ try{if(!raw.trim())return '';const u=new URL(/^[a-z]+:/i.test(raw)?raw:'https://'+raw)
+ if(!['http:','https:'].includes(u.protocol)||u.username||u.password)return ''
+ return u.href}catch{return ''}
+}
+function make(tag,txt,cls){const e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e}
+function btn(label,fn,cls){const b=make('button',label,cls);b.type='button';b.onclick=fn;return b}
+function toggleReading(n){return {...n,readLater:true,readAt:n.readAt?null:Date.now()}}
 function updateNote(old,fields){
  const result={...old,...fields}
- if(isArticle(old))result.readLater=true
+ if(articleKey(old?.url)!==articleKey(fields.url)){delete result.tags;delete result.readAt}
+ if(fields.url)result.tags=topicsFor(result);else delete result.tags
  return result
 }
-function toggleReading(n){return {...n,readLater:true,readAt:n.readAt?null:Date.now()}}
+function publicPage(raw){
+ try{const u=new URL(raw)
+ return u.protocol==='https:'&&!u.username&&!u.password&&!u.port&&/^[a-z0-9.-]+\.[a-z]{2,}$/i.test(u.hostname)&&!/\.(local|internal|localhost|test|lan|home|invalid|arpa)$/i.test(u.hostname)&&!/(^|[?&/])(token|auth|password|reset|key|signature|unsubscribe|logout|signout|confirm|invite|access_token|code)([=/?&]|$)/i.test(u.href)}catch{return false}
+}
+function fallback(url){
+ let u=new URL(url),slug=u.pathname.split('/').filter(Boolean).pop()||''
+ try{slug=decodeURIComponent(slug)}catch{}
+ slug=slug.replace(/\.(html?|php|aspx)$/i,'').replace(/[-_]+/g,' ').trim()
+ return {title:slug&&/[A-Za-z]/.test(slug)?slug.charAt(0).toUpperCase()+slug.slice(1,140):host(url)}
+}
+function bookmark(n){
+ const url=normal(n.url);if(!url)return null
+ const a=make('a',null,'bookmark');a.href=url;a.rel='noopener noreferrer';a.target='_blank'
+ const tile=make('b',host(url)[0]?.toUpperCase()||'↗','siteTile')
+ const p=n.preview||(n.title?{title:n.title}:fallback(url))
+ if(p.image&&publicPage(p.image)){
+ const img=document.createElement('img');img.loading='lazy';img.referrerPolicy='no-referrer';img.alt='';img.onerror=()=>img.replaceWith(tile);img.src=p.image;a.append(img)
+ }else a.append(tile)
+ const info=make('div');info.append(make('small',host(url)+' ↗'),make('strong',p.title||n.title||host(url)))
+ if(p.description)info.append(make('span',p.description))
+ a.append(info);return a
+}
+let meta=null,metaUrl='',previewTimer,previewId=0,recognition=null
+function displayPreview(url){
+ $('preview').replaceChildren();$('preview').hidden=!url
+ if(url)$('preview').append(bookmark({url,preview:meta}))
+}
+function readPreview(){
+ const url=normal($('url').value.trim()),id=++previewId
+ clearTimeout(previewTimer)
+ $('readChoice').hidden=!url
+ if(!url){meta=null;metaUrl='';displayPreview('');return}
+ metaUrl=url;meta=fallback(url);displayPreview(url)
+ if(!publicPage(url)||new URL(url).search||!/^https?:\/\//i.test($('url').value.trim()))return
+ previewTimer=setTimeout(async()=>{
+ try{
+ const r=await fetch(url,{credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:AbortSignal.timeout(4500)})
+ if(!r.ok||!r.headers.get('content-type')?.includes('text/html'))return
+ const stream=r.body.getReader(),decoder=new TextDecoder();let html=''
+ while(html.length<100000&&!/<\/head>/i.test(html)){const part=await stream.read();if(part.done)break;html+=decoder.decode(part.value,{stream:true})}
+ stream.cancel().catch(()=>{})
+ if(id!==previewId)return
+ const template=document.createElement('template')
+ template.innerHTML=(html.split(/<\/head>/i)[0].match(/<meta\s[^>]{1,3000}>|<title[^>]*>[^<]{1,500}<\/title>/gi)||[]).join('')
+ const doc=template.content
+ const get=k=>doc.querySelector('meta[property="'+k+'"],meta[name="'+k+'"]')?.content?.trim()
+ const title=get('og:title')||doc.querySelector('title')?.textContent?.trim()
+ const pic=get('og:image')
+ if(title)meta.title=title.slice(0,200)
+ meta.description=(get('og:description')||get('description')||'').slice(0,300)
+ if(pic){const src=new URL(pic,url);if(publicPage(src.href)&&src.hostname===new URL(url).hostname)meta.image=src.href}
+ displayPreview(url)
+ }catch{}
+ },500)
+}
+$('url').oninput=readPreview
+function capture(text,title='',link=''){
+ const found=link||text.match(/https?:\/\/[^\s]+/i)?.[0]||''
+ if(found){$('url').value=found;$('readFlag').checked=true;readPreview()}
+ if(title&&!$('title').value)$('title').value=title
+ const rest=text.replace(found,'').trim()
+ if(rest)$('body').value=[$('body').value,rest].filter(Boolean).join('\n')
+}
+$('paste').onclick=async()=>{try{capture(await navigator.clipboard.readText())}catch{$('voiceInfo').textContent='Paste into the link or note field.'}}
+function stopVoice(){if(recognition){const r=recognition;recognition=null;r.abort()}$('speak').textContent='Dictate'}
+$('speak').onclick=()=>{
+ if(recognition){recognition.stop();return}
+ const Speech=window.SpeechRecognition||window.webkitSpeechRecognition
+ if(!Speech){$('voiceInfo').textContent='Use the microphone on your keyboard to dictate into this note.';$('body').focus();return}
+ if(!confirm('Start dictation? Your browser may send audio to its speech service. Only the text is saved to your note.'))return
+ try{
+ const r=recognition=new Speech();r.lang='en-GB';r.continuous=true
+ r.onresult=e=>{if(recognition!==r)return;for(let i=e.resultIndex;i<e.results.length;i++){if(e.results[i].isFinal)$('body').value=[$('body').value,e.results[i][0].transcript.trim()].filter(Boolean).join(' ')}}
+ r.onerror=()=>{if(recognition===r)$('voiceInfo').textContent='Dictation stopped. Check microphone access or use keyboard dictation.'}
+ r.onend=()=>{if(recognition!==r)return;recognition=null;$('speak').textContent='Dictate';if($('voiceInfo').textContent==='Listening…')$('voiceInfo').textContent='Review the transcript before saving.'}
+ r.start();$('speak').textContent='Stop';$('voiceInfo').textContent='Listening…'
+ }catch{stopVoice();$('voiceInfo').textContent='Use keyboard dictation instead.'}
+}
+function makeTask(n){
+ if(!window.notesOwner){alert('Reload SimpleNotes to confirm your account.');return}
+ const title=headline(n),notes=[n.url,n.body].filter(Boolean).join('\n\n')
+ if((title.length>180||notes.length>2000)&&!confirm('SimpleDo will shorten this draft to fit its fields. Your original note will stay here. Continue?'))return
+ try{sessionStorage.setItem('simple.taskDraft',JSON.stringify({owner:window.notesOwner,time:Date.now(),title:title.slice(0,180),notes:notes.slice(0,2000)}))
+ location.assign('/index.html#note-task')}catch{alert('Could not prepare the task in this browser.')}
+}
+function replaceNote(n,change,msg){if(!entries.includes(n)||busy)return;save(entries.map(x=>x===n?{...n,...change}:x),msg)}
+function remind(n){
+ const box=$('reminderBox'),field=$('reminderDate')
+ field.min=today();field.value=n.remindOn&&n.remindOn>=today()?n.remindOn:today()
+ $('clearReminder').hidden=!n.remindOn
+ $('cancelReminder').onclick=()=>box.close()
+ $('clearReminder').onclick=()=>{box.close();replaceNote(n,{remindOn:null},'Reminder removed')}
+ $('setReminder').onclick=()=>{if(!field.reportValidity())return;box.close();replaceNote(n,{remindOn:field.value},'Reminder set')}
+ box.showModal()
+}
+function options(n){
+ if(busy||!$('editor').hidden)return
+ const menu=$('actions'),list=$('menuOptions')
+ $('menuLabel').textContent=headline(n).slice(0,60);list.replaceChildren()
+ function action(label,fn){list.append(btn(label,()=>{menu.close();if(entries.includes(n)&&!busy)fn()}))}
+ action('Edit',()=>openForm(entries.indexOf(n)))
+ if(!n.archived){
+ action(n.pinned?'Unpin':'Pin to top',()=>replaceNote(n,{pinned:!n.pinned},n.pinned?'Unpinned':'Pinned'))
+ action('Turn into a SimpleDo task',()=>makeTask(n))
+ action(n.remindOn?'Change reminder':'Remind me',()=>remind(n))
+ if(n.url&&!isArticle(n))action('Add to Read Later',()=>replaceNote(n,{readLater:true,readAt:null},'Added to Read Later'))
+ }
+ action(n.archived?'Restore':'Archive',()=>replaceNote(n,{archived:!n.archived},n.archived?'Restored':'Archived'))
+ action('Delete',()=>{if(confirm('Delete this note permanently?'))save(entries.filter(x=>x!==n),'Deleted')})
+ $('exitMenu').onclick=()=>menu.close();menu.showModal()
+}
+function rediscovery(rows,key){
+ const eligible=rows.filter(n=>!n.archived&&!n.pinned&&!due(n)&&n.time<Date.parse(key)-6*86400000)
+ if(!eligible.length)return
+ eligible.sort((a,b)=>a.time-b.time)
+ return eligible[Math.floor(Date.parse(key)/86400000)%eligible.length]
+}
+let view=0,finished=false,reminders=false,spotlight=null
+const routes=['','#links','#text','#read-later','#archive']
+function route(){view=location.hash==='#read'?3:Math.max(0,routes.indexOf(location.hash));finished=location.hash==='#read';reminders=false;spotlight=null}
+route()
+const labels=['All notes','Links','Text notes','Read Later','Archive']
+function matches(n,i){return i===4?!!n.archived:!n.archived&&(i===0||i===1&&!!n.url||i===2&&!n.url||i===3&&isArticle(n)&&!!n.readAt===finished)}
+function select(i,read=false){
+ if(busy||!$('editor').hidden)return
+ view=i;finished=read;reminders=false;spotlight=null;history.replaceState(null,'',location.pathname+(read?'#read':routes[i]))
+ $('search').value='';draw()
+}
+window.addEventListener('hashchange',()=>{if($('editor').hidden){route();draw();handleCapture()}})
+$('unread').onclick=()=>select(3)
+$('finished').onclick=()=>select(3,true)
+$('quick').onclick=()=>{openForm(null);$('body').focus()}
+$('dueFilter').onclick=()=>{const next=!reminders;select(0);reminders=next;draw()}
 function draw(){
  $('views').replaceChildren()
  labels.forEach((name,i)=>{
- const b=document.createElement('button');b.className='nav-item'+(i===view?' active':'')
+ const b=btn('',()=>select(i),'nav-item'+(i===view?' active':''))
  if(i===view)b.setAttribute('aria-current','page')
- b.innerHTML='<span class="nav-icon" aria-hidden="true">'+['▤','↗','▱','▥'][i]+'</span>'+name+'<span class="nav-count">'+entries.filter(n=>i===3?isArticle(n)&&!n.readAt:matches(n,i)).length+'</span>'
- b.onclick=()=>select(i)
+ b.innerHTML='<span class="nav-icon" aria-hidden="true">'+['▤','↗','▱','▥','▧'][i]+'</span>'+name+'<span class="nav-count">'+entries.filter(n=>i===3?!n.archived&&isArticle(n)&&!n.readAt:matches(n,i)).length+'</span>'
+ b.disabled=!$('editor').hidden
  $('views').append(b)
  })
- $('where').textContent=labels[view];$('noteHeading').firstChild.textContent=labels[view]
- $('subline').textContent=['Save a thought or keep a useful link.','Your saved websites and articles.','Your notes without web links.','Articles saved from SimpleLife.'][view]
+ const title=reminders?'Reminders':spotlight?'Rediscover':labels[view]
+ $('where').textContent=title;$('noteHeading').firstChild.textContent=title
+ $('subline').textContent=reminders?'Upcoming and due reminders in SimpleNotes.':spotlight?'A note from your collection.':['Save a thought or keep a useful link.','Your saved websites and articles.','Your notes without web links.','Articles saved for another time.','Restore a note whenever you need it.'][view]
  $('reading').hidden=view!==3||!$('editor').hidden
+ $('tools').hidden=!$('editor').hidden
  for(const [id,read] of [['unread',false],['finished',true]]){
-  const btn=$(id);btn.setAttribute('aria-pressed',String(finished===read))
-  btn.textContent=(read?'Read':'Unread')+' ('+entries.filter(n=>isArticle(n)&&!!n.readAt===read).length+')'
+  const button=$(id);button.setAttribute('aria-pressed',String(finished===read))
+  button.textContent=(read?'Read':'Unread')+' ('+entries.filter(n=>!n.archived&&isArticle(n)&&!!n.readAt===read).length+')'
  }
-
-const q=$('search').value.trim().toLowerCase()
-$('list').replaceChildren()
-entries.forEach((n,i)=>{
-if(!matches(n,view))return
-if(![n.title,n.url,n.body].join(' ').toLowerCase().includes(q))return
-let card=document.createElement('section')
-function el(k,v){let x=document.createElement(k);x.textContent=v;card.append(x);return x}
-el('small',new Date(n.time).toLocaleDateString('en-GB',{dateStyle:'medium'}))
-if(isArticle(n))el('small',n.readAt?'✓ Read':'Read Later').className='reading-state'
-el('h2',n.title||n.body.split('\n')[0].slice(0,60)||'Saved link')
-if(n.url&&/^https?:\/\//i.test(n.url)){let a=el('a',n.url+' ↗');a.href=n.url;a.target='_blank';a.rel='noopener noreferrer'}
-if(n.body)el('p',n.body)
-let bar=el('div','');bar.className='row'
-if(isArticle(n)){
- const toggle=el('button',n.readAt?'Mark as unread':'Mark as read')
- toggle.className='read-toggle'
- toggle.onclick=()=>{if(!busy&&$('editor').hidden)save(entries.map(x=>x===n?toggleReading(x):x),n.readAt?'Moved to Unread':'Marked as read')}
- bar.append(toggle)
+ const count=entries.filter(n=>!n.archived&&due(n)).length
+ $('dueFilter').textContent='Reminders'+(count?' · '+count+' due':'')
+ $('dueFilter').setAttribute('aria-pressed',String(reminders))
+ const raw=$('search').value.trim(),q=raw.toLowerCase(),filter=q.startsWith('#')?q.slice(1).trim():''
+ $('activeTag').hidden=!filter&&!spotlight
+ $('activeTag').textContent=spotlight?'Show all notes ×':raw+' ×'
+ $('activeTag').onclick=()=>{spotlight=null;$('search').value='';draw()}
+ const redis=$('rediscover');redis.hidden=true;redis.replaceChildren()
+ if(!view&&!reminders&&!q&&!spotlight&&$('editor').hidden){
+   const item=rediscovery(entries,today())
+   if(item){
+    const copy=make('div');copy.append(make('small','Rediscover · Saved '+new Date(item.time).toLocaleDateString('en-GB',{dateStyle:'medium'})),make('strong',headline(item).slice(0,110)))
+    redis.append(copy,btn('Revisit',()=>{spotlight=item;draw()}));redis.hidden=false
+   }
+ }
+ const list=$('list');list.replaceChildren()
+ const rank=n=>due(n)?0:n.pinned?1:2
+ const sorted=entries.filter(n=>matches(n,view)&&(!reminders||n.remindOn)&&(!spotlight||spotlight===n))
+ sorted.sort((a,b)=>view===4?0:reminders?a.remindOn.localeCompare(b.remindOn):rank(a)-rank(b))
+ sorted.forEach(n=>{
+ const tags=topicsFor(n)
+ if(filter?!tags.some(t=>t.toLowerCase()===filter):![n.title,n.url,n.body,n.preview?.title,n.preview?.description,...tags].join(' ').toLowerCase().includes(q))return
+ const card=make('section',null,!n.archived&&due(n)?'overdue':!n.archived&&n.pinned?'pinned':'')
+ const info=make('div',null,'note-meta')
+ info.append(make('small',new Date(n.time).toLocaleDateString('en-GB',{dateStyle:'medium'})))
+ if(isArticle(n))info.append(make('small',n.readAt?'✓ Read':'Read Later','reading-state'))
+ if(n.pinned&&!n.archived)info.append(make('small','Pinned','reading-state pin'))
+ if(n.remindOn&&!n.archived)info.append(make('small',(due(n)?'Due · ':'Reminder · ')+new Date(n.remindOn+'T12:00Z').toLocaleDateString('en-GB',{dateStyle:'medium'}),'reading-state due'))
+ card.append(info)
+ const link=bookmark(n)
+ if(n.title&&(!link||n.preview?.title&&n.title!==n.preview.title))card.append(make('h2',n.title))
+ if(link)card.append(link)
+ if(n.body)card.append(make('p',n.body))
+ if(tags.length)card.append(tagChips(tags,t=>{spotlight=null;$('search').value='#'+t;draw();window.scrollTo(0,0)}))
+ const bar=make('div',null,'row')
+ if(n.archived)bar.append(btn('Restore',()=>replaceNote(n,{archived:false},'Restored')))
+ else{
+ if(isArticle(n))bar.append(btn(n.readAt?'Mark as unread':'Mark as read',()=>replaceNote(n,toggleReading(n),n.readAt?'Moved to Unread':'Marked as read'),'read-toggle'))
+ if(due(n))bar.append(btn('Dismiss',()=>replaceNote(n,{remindOn:null},'Reminder dismissed')))
+ if(!isArticle(n))bar.append(btn('Edit',()=>openForm(entries.indexOf(n))))
+ }
+ const more=btn('••• More',()=>options(n));more.setAttribute('aria-label','More actions for '+headline(n).slice(0,70))
+ bar.append(more);card.append(bar);list.append(card)
+ })
+ if(!list.childElementCount){
+ const empty=make('div',null,'empty-note')
+ if(q||spotlight){empty.append(make('h2','No matching notes'),btn('Clear search',()=>{spotlight=null;$('search').value='';draw()}))}
+ else if(reminders){empty.append(make('h2','No reminders'),make('p','Choose More on a note, then Remind me.'))}
+ else if(view===3){
+ const link=make('a',finished?'View unread articles':'Open SimpleLife →');link.href=finished?'#read-later':'/life/#three'
+ empty.append(make('h2',finished?'No finished articles yet':'Nothing waiting to be read'),make('p',finished?'Mark an article as read to find it here.':'Save an article from Today’s Three or add a link here.'),link)
+ }else if(view===4)empty.append(make('h2','Your archive is empty'),make('p','Choose More on a note to archive it.'))
+ else empty.append(make('h2',['Your first note','No saved links yet','No text notes yet'][view]),make('p','Keep your ideas and reading list together.'),btn('＋ New note',()=>openForm(null),'primary'))
+ list.append(empty)
+ }
 }
-let edit=el('button','Edit'),del=el('button','Delete');bar.append(edit,del)
-edit.onclick=()=>openForm(i);del.onclick=()=>{if(!busy&&$('editor').hidden&&confirm('Delete this note?'))save(entries.filter((_,j)=>i!==j))}
-$('list').append(card)})
-if(!$('list').childElementCount){
- const empty=document.createElement('div');empty.className='empty-note'
- if(view===3&&!q){
- const heading=document.createElement('h2'),hint=document.createElement('p')
- heading.textContent=finished?'No finished articles yet':'Nothing waiting to be read'
- hint.textContent=finished?'Mark an article as read to find it here.':'Save an article from Today’s Three in SimpleLife to add it here.'
- const link=document.createElement('a');link.href=finished?'#read-later':'/life/#three';link.textContent=finished?'View unread articles':'Open SimpleLife →'
- empty.append(heading,hint,link);$('list').append(empty);return
- }
- empty.innerHTML='<h2>'+(q?'No matching notes':['Your first note','No saved links yet','No text notes yet'][view])+'</h2><p>'+(q?'Try a different search.':'Keep your ideas and reading list together.')+'</p><button class="primary">'+(q?'Clear search':'＋ New note')+'</button>'
- empty.querySelector('button').onclick=()=>{if(q){$('search').value='';draw()}else openForm(null)}
- $('list').append(empty)
-}}
-function openForm(i){if(busy||!$('editor').hidden)return;editing=i;$('reading').hidden=true;$('views').querySelectorAll('button').forEach(b=>b.disabled=true);$('editor').hidden=false;$('list').hidden=true;$('add').disabled=true;$('action').textContent=i==null?'New note':'Edit note'
-for(let k of ['title','url','body'])$(k).value=entries[i]?.[k]||''
-$('title').focus()}
-function closeForm(){$('reading').hidden=view!==3;$('views').querySelectorAll('button').forEach(b=>b.disabled=false);form.reset();$('editor').hidden=true;$('list').hidden=false;$('add').disabled=false;$('msg').textContent=''}
-async function save(next,notice='Saved'){if(busy)return;busy=true;delete $('msg').dataset.saved;$('msg').textContent='Saving…';form.querySelectorAll('input,textarea,button').forEach(x=>x.disabled=true)
-try{let x=await api(next);rev=x.rev;entries=next;const wasEditing=!$('editor').hidden;closeForm();if(wasEditing){$('search').value='';if(!matches(next[0],view))select(0)}draw();$('msg').dataset.saved='true';$('msg').textContent=notice;setTimeout(()=>{if($('msg').textContent===notice)$('msg').textContent=''},1800)}
-catch(e){$('msg').textContent=e===409?'Notes changed elsewhere. Copy your edits and reload before saving.':'Could not save. Check your connection and try again.'}
-finally{busy=false;form.querySelectorAll('input,textarea,button').forEach(x=>x.disabled=false)}}
-form.onsubmit=e=>{e.preventDefault()
-let title=$('title').value.trim(),body=$('body').value.trim(),url=$('url').value.trim()
-if(!title&&!body&&!url)return $('msg').textContent='Add a title, note or link.'
-if(url){try{let u=new URL(/^[a-z]+:/i.test(url)?url:'https://'+url);if(!['https:','http:'].includes(u.protocol))throw Error();url=u.href}catch{return $('msg').textContent='Enter a valid web address.'}}
-save([updateNote(entries[editing],{title,body,url,time:Date.now()}),...entries.filter((_,j)=>j!==editing)])}
-$('cancel').onclick=closeForm;$('add').onclick=()=>openForm(null);$('search').oninput=draw
-document.addEventListener('keydown',e=>{if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target.matches('input,textarea,select')&&!profileBox.open){e.preventDefault();$('search').focus()}})
-document.addEventListener('visibilitychange',async()=>{
- if(document.hidden||busy||!$('editor').hidden||rev==null)return
- try{const x=await api();if(!busy&&$('editor').hidden&&x.rev>rev){entries=x.data;rev=x.rev;draw()}}catch{}
-})
-window.onbeforeunload=e=>{if(busy||(!$('editor').hidden&&['title','url','body'].some(k=>$(k).value!==(entries[editing]?.[k]||'')))){e.preventDefault();e.returnValue=true}}
-api().then(x=>{entries=x.data;rev=x.rev;closeForm();draw()}).catch(()=>$('msg').textContent='Unable to load notes. Reload to try again.')
-};</script><script src="/config.js?v=10"></script><script src="/vendor/supabase.js"></script><script src="/suite.js?v=1"></script></html>
+function openForm(i){
+ if(busy||!$('editor').hidden||rev==null)return
+ editing=i;$('reading').hidden=true;$('tools').hidden=true;$('rediscover').hidden=true
+ $('views').querySelectorAll('button').forEach(b=>b.disabled=true)
+ $('editor').hidden=false;$('list').hidden=true;$('add').disabled=true;$('action').textContent=i==null?'New note':'Edit note'
+ const old=entries[i]
+ for(let k of ['title','url','body'])$(k).value=old?.[k]||''
+ $('readFlag').checked=old?isArticle(old):view===3
+ $('readChoice').hidden=!old?.url
+ meta=old?.preview||null;metaUrl=old?.url||'';displayPreview(metaUrl)
+ $('title').focus()
+}
+function closeForm(){
+ stopVoice();clearTimeout(previewTimer);previewId++;$('voiceInfo').textContent=''
+ $('views').querySelectorAll('button').forEach(b=>b.disabled=false);form.reset();$('editor').hidden=true;$('list').hidden=false;$('add').disabled=false;$('msg').textContent=''
+}
+async function save(next,notice='Saved'){
+ if(busy)return
+ busy=true;delete $('msg').dataset.saved;$('msg').textContent='Saving…'
+ form.querySelectorAll('input,textarea,button').forEach(x=>x.disabled=true)
+ try{let x=await api(next);rev=x.rev;entries=next;const wasEditing=!$('editor').hidden;closeForm()
+ if(wasEditing){$('search').value='';if(!matches(next[0],view)){view=0;finished=false;history.replaceState(null,'',location.pathname)}}
+ spotlight=null;if(wasEditing)reminders=false
+ draw();$('msg').dataset.saved='true';$('msg').textContent=notice
+ setTimeout(()=>{if($('msg').textContent===notice)$('msg').textContent=''},2000)}
+ catch(e){$('msg').textContent=e===409?'Notes changed elsewhere. Copy your edits and reload before saving.':e===413?'Storage is full. Shorten the note or export and remove older entries.':'Could not save. Check your connection and try again.'}
+ finally{busy=false;form.querySelectorAll('input,textarea,button').forEach(x=>x.disabled=false)}
+}
+form.onsubmit=e=>{
+ e.preventDefault()
+ if(recognition){recognition.stop();$('voiceInfo').textContent='Review the transcript, then tap Save note.';return}
+ let title=$('title').value.trim(),body=$('body').value.trim(),url=$('url').value.trim()
+ if(!title&&!body&&!url)return $('msg').textContent='Add a title, note or link.'
+ if(url){url=normal(url);if(!url)return $('msg').textContent='Enter a valid web address.'}
+ const preview=url?(metaUrl===url&&meta?meta:fallback(url)):null
+ const note=updateNote(entries[editing],{title,body,url,preview,readLater:!!url&&$('readFlag').checked,time:Date.now()})
+ save([note,...entries.filter((_,j)=>j!==editing)])
+}
+$('cancel').onclick=()=>{closeForm();draw()}
+$('add').onclick=()=>openForm(null)
+$('search').oninput=()=>{spotlight=null;draw()}
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target.matches('input,textarea,select')&&!document.querySelector('dialog[open]')){e.preventDefault();$('search').focus()}})
+let lastDay=today()
+async function refreshNotes(){
+ if(document.hidden||busy||!$('editor').hidden||rev==null||document.querySelector('dialog[open]'))return
+ if(today()!==lastDay){lastDay=today();draw()}
+ try{const x=await api();if(!busy&&$('editor').hidden&&!document.querySelector('dialog[open]')&&x.rev>rev){entries=x.data;rev=x.rev;spotlight=null;draw()}}catch{}
+}
+document.addEventListener('visibilitychange',refreshNotes)
+setInterval(()=>{if(today()!==lastDay)refreshNotes()},60000)
+window.onbeforeunload=e=>{if(busy||(!$('editor').hidden&&(['title','url','body'].some(k=>$(k).value!==(entries[editing]?.[k]||''))||recognition))){e.preventDefault();e.returnValue=true}}
+function handleCapture(){
+ const fromHash=location.hash.startsWith('#capture='),params=new URLSearchParams(fromHash?location.hash.slice(1):location.search)
+ if(!fromHash&&!['share','title','url','text'].some(k=>params.has(k)))return
+ const text=params.get('capture')||params.get('text')||''
+ history.replaceState(null,'',location.pathname)
+ openForm(null);capture(text,params.get('title')||'',params.get('url')||'')
+}
+api().then(x=>{entries=x.data;rev=x.rev;closeForm();draw();handleCapture()}).catch(()=>$('msg').textContent='Unable to load notes. Reload to try again.')
+};</script><script src="/config.js?v=10"></script><script src="/vendor/supabase.js"></script><script src="/suite.js?v=3"></script></html>

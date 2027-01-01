@@ -1,4 +1,14 @@
-<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffffff"><title>SimpleLife</title><link rel="icon" href="/simpledo-icon-v3.svg"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><link rel="stylesheet" href="/styles.css?v=33"><link rel="stylesheet" href="/workspace.css?v=2"><body class="companion life"><div id="account" aria-live="polite">Checking your SimpleDo account…</div><div id="privateApp" class="app-shell" hidden><aside class="sidebar" aria-label="Main navigation"><a href="/life/" class="brand" aria-label="SimpleLife home"><span class="brand-mark"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18H22M5 15A7 7 0 0 1 19 15M12 2V5M2 6L4 8M20 8L22 6M7 22H17"/></svg></span><span class="brand-text"><strong>simplelife<span class="brand-dot">.</span></strong></span></a><nav class="nav-list" id="views" aria-label="Views"></nav><nav class="app-picker" aria-label="Switch apps"><span class="sidebar-label">APPS</span><a aria-label="SimpleDo" style="--accent:#4578c9" href="/index.html#planner"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12L10 18 21 5"/></svg><span><span class="prefix">Simple</span>Do</span></a><a aria-label="SimpleNotes" style="--accent:#167565" href="/notes/"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3H19V15L13 21H5ZM13 21V15H19M9 8H15M9 12H12"/></svg><span><span class="prefix">Simple</span>Notes</span></a><a aria-label="SimpleLife" style="--accent:#be3565" aria-current="page" href="/life/"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18H22M5 15A7 7 0 0 1 19 15M12 2V5M2 6L4 8M20 8L22 6M7 22H17"/></svg><span><span class="prefix">Simple</span>Life</span></a></nav><div class="sidebar-spacer"></div></aside><div class="content"><header class="topbar"><div class="breadcrumbs"><span class="breadcrumb-section" id="where">Today</span></div><div class="top-actions"><span class="sync-status" role="status" id="status">Connecting…</span><button class="button button-outline settings-button" id="profile" aria-label="Account settings">⚙<span> Settings</span></button></div></header><dialog id="profileDialog" aria-label="Account settings"><div class="row"><h2>Account</h2><button id="dismiss">Close</button></div></dialog><div id="error" role="alert"></div><main></main></div></div><script>
+<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffffff"><title>SimpleLife</title><link rel="icon" href="/simpledo-icon-v3.svg"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><link rel="stylesheet" href="/styles.css?v=33"><link rel="stylesheet" href="/workspace.css?v=2"><style>
+.companion .article-tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:14px}
+.article-tags>div:not([hidden]){display:contents}
+.companion main .article-tags .topic,#three .story .article-tags button.more-tags,.companion main .article-tags button.more-tags{display:inline-flex;align-items:center;font-size:12px;line-height:1.35;font-weight:600;min-height:29px;white-space:normal;overflow-wrap:anywhere;text-align:left;max-width:100%;margin:0;background:#eef6f3;color:#216957;padding:5px 9px;border:0;border-radius:8px}
+.companion main .article-tags button.topic:hover{background:#d5eee5}
+#three .story .article-tags .topic{background:#f4f4f6;color:#51515e}
+#three .story .article-tags button.more-tags,.companion main .article-tags button.more-tags{background:transparent;color:#525252;text-decoration:underline;text-underline-offset:3px}
+#three .story .article-tags button.more-tags::before{display:none}
+.companion #activeTag{margin:0 0 14px;max-width:100%;overflow-wrap:anywhere;color:#12614d}
+@media(max-width:650px){.companion main .article-tags button.topic,.companion main .article-tags button.more-tags,#three .story .article-tags button.more-tags{min-height:36px}}
+</style><body class="companion life"><div id="account" aria-live="polite">Checking your SimpleDo account…</div><div id="privateApp" class="app-shell" hidden><aside class="sidebar" aria-label="Main navigation"><a href="/life/" class="brand" aria-label="SimpleLife home"><span class="brand-mark"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18H22M5 15A7 7 0 0 1 19 15M12 2V5M2 6L4 8M20 8L22 6M7 22H17"/></svg></span><span class="brand-text"><strong>simplelife<span class="brand-dot">.</span></strong></span></a><nav class="nav-list" id="views" aria-label="Views"></nav><nav class="app-picker" aria-label="Switch apps"><span class="sidebar-label">APPS</span><a aria-label="SimpleDo" style="--accent:#4578c9" href="/index.html#planner"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12L10 18 21 5"/></svg><span><span class="prefix">Simple</span>Do</span></a><a aria-label="SimpleNotes" style="--accent:#167565" href="/notes/"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3H19V15L13 21H5ZM13 21V15H19M9 8H15M9 12H12"/></svg><span><span class="prefix">Simple</span>Notes</span></a><a aria-label="SimpleLife" style="--accent:#be3565" aria-current="page" href="/life/"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18H22M5 15A7 7 0 0 1 19 15M12 2V5M2 6L4 8M20 8L22 6M7 22H17"/></svg><span><span class="prefix">Simple</span>Life</span></a></nav><div class="sidebar-spacer"></div></aside><div class="content"><header class="topbar"><div class="breadcrumbs"><span class="breadcrumb-section" id="where">Today</span></div><div class="top-actions"><span class="sync-status" role="status" id="status">Connecting…</span><button class="button button-outline settings-button" id="profile" aria-label="Account settings">⚙<span> Settings</span></button></div></header><dialog id="profileDialog" aria-label="Account settings"><div class="row"><h2>Account</h2><button id="dismiss">Close</button></div></dialog><div id="error" role="alert"></div><main></main></div></div><script>
 window.openSimple=function(api,notesApi){'use strict';const key='simplelife.v1',questions=['Who could you make feel appreciated today?','What ordinary thing are you grateful for?','What is one thing worth finishing before starting something new?','Where could you be a little kinder to yourself?','What could you do today to make someone smile?','What deserves more of your attention than your phone?','What is one small act of courage you could take today?','How could you be more present with someone you love?','What have you already got that you once hoped for?','What could you let go of to make today lighter?','What is something you have learned recently?','Who deserves a genuine thank-you?'];const habits=['Exercise','Read 10 pages','Act of kindness','Quality time','Time for myself'];
 const $=id=>document.getElementById(id),main=document.querySelector('main'),nav=document.getElementById('views')
 const icons={Today:'M3 10L12 3 21 10V21H15V14H9V21H3Z',Journal:'M5 3H20V21H5Q2 19 5 17H20M4 4V18M9 7H16',Enjoyed:'M12 21L3 12C-2 4 7 0 12 7C17 0 26 4 21 12Z',Insights:'M5 20V13M12 20V4M19 20V9',Settings:'M3 7H7M11 7H21M3 17H13M17 17H21M7 5H11V9H7ZM13 15H17V19H13Z',save:'M3 12L9 18 21 5',sun:'M8 12a4 4 0 1 0 8 0a4 4 0 1 0-8 0M12 1V4M12 20V23M1 12H4M20 12H23M4 4L6 6M18 18L20 20M4 20L6 18M18 6L20 4',moon:'M10 3A9 9 0 1 0 21 14Q9 16 10 3Z',prev:'M15 5L8 12 15 19',next:'M9 5L16 12 9 19'}
@@ -30,7 +40,31 @@ profileBox.append(document.getElementById('account'))
 document.getElementById('profile').onclick=()=>profileBox.showModal()
 document.getElementById('dismiss').onclick=()=>profileBox.close()
 if(window.deviceOnly)document.getElementById('profile').insertAdjacentHTML('beforebegin','<small>Device only</small>')
-let edition={"date":"2027-01-01","items":[{"category":"Work","source":"blooloop","title":"Turning an evening show into a day out","summary":"How Kynren built a daytime attraction around live storytelling in County Durham.","url":"https://blooloop.com/news/kynren-storied-lands-open"},{"category":"Life","source":"The Guardian","title":"Putting the phone down at home","summary":"One parent’s account of what changed when she took a break from social media.","url":"https://www.theguardian.com/lifeandstyle/2026/jul/06/the-one-change-that-worked-i-banned-myself-from-social-media-and-my-children-have-never-been-happier"},{"category":"Good news","source":"Positive News","title":"The birds returning to Knepp","summary":"A look at what two decades of rewilding have done for a Sussex farm.","url":"https://www.positive.news/environment/how-a-dysfunctional-english-farm-became-a-biodiversity-hotspot/"}],"history":[]}
+let edition={"date":"2027-01-01","items":[{"category":"Work","source":"blooloop","title":"Turning an evening show into a day out","summary":"How Kynren built a daytime attraction around live storytelling in County Durham.","url":"https://blooloop.com/news/kynren-storied-lands-open","tags":["Visitor attractions","Immersive storytelling","Live entertainment","Theme parks","Kynren","The Storied Lands","County Durham","North East England","Tourism","Visitor experience","Days out","History","Heritage tourism","Outdoor theatre","Live performance","Theatrical effects","Vikings","Medieval history","Equestrian stunts","Bird displays","Folklore","Lambton Worm","Attraction development","Work","blooloop"]},{"category":"Life","source":"The Guardian","title":"Putting the phone down at home","summary":"One parent’s account of what changed when she took a break from social media.","url":"https://www.theguardian.com/lifeandstyle/2026/jul/06/the-one-change-that-worked-i-banned-myself-from-social-media-and-my-children-have-never-been-happier","tags":["Parenting","Screen time","Digital wellbeing","Family life","Social media","Smartphones","Children","Motherhood","Attention","Being present","Habits","Digital boundaries","Distraction","Stress","Rest","Emotional regulation","Work-life balance","Family time","Personal essays","Life","The Guardian"]},{"category":"Good news","source":"Positive News","title":"The birds returning to Knepp","summary":"A look at what two decades of rewilding have done for a Sussex farm.","url":"https://www.positive.news/environment/how-a-dysfunctional-english-farm-became-a-biodiversity-hotspot/","tags":["Rewilding","Biodiversity","Wildlife conservation","Knepp","Sussex","Nature recovery","Farming","Habitat restoration","Ecology","Birds","Breeding birds","Butterflies","Dragonflies","Damselflies","Turtle doves","Nightingales","Species recovery","Land management","Isabella Tree","Charlie Burrell","Wilding","Ecological monitoring","Environment","England","Good news","Positive News"]}],"history":[]}
+function cleanTags(list){
+ const unique=new Map()
+ for(const value of list){
+  if(typeof value!=='string')continue
+  const tag=value.trim().replace(/^#+/,'').replace(/\s+/g,' ').trim()
+  if(tag&&!unique.has(tag.toLowerCase()))unique.set(tag.toLowerCase(),tag)
+ }
+ return [...unique.values()]
+}
+function tagChips(tags,filter){
+ const group=document.createElement('div');group.className='article-tags'
+ const extras=document.createElement('div');extras.hidden=true
+ tags.forEach((tag,i)=>{
+  const chip=document.createElement(filter?'button':'span');chip.textContent=tag;chip.className='topic'
+  if(filter){chip.type='button';chip.onclick=()=>filter(tag);chip.title='Filter by '+tag}
+  ;(i<3?group:extras).append(chip)
+ })
+ if(tags.length>3){
+  const more=document.createElement('button');more.type='button';more.className='more-tags'
+  const label=()=>{more.textContent=extras.hidden?'+'+(tags.length-3)+' more':'Show fewer';more.setAttribute('aria-expanded',String(!extras.hidden))}
+  more.onclick=()=>{extras.hidden=!extras.hidden;label()};label();group.append(extras,more)
+ }
+ return group
+}
 function articleKey(raw){
  try{
   const u=new URL(raw)
@@ -39,6 +73,19 @@ function articleKey(raw){
   u.pathname=u.pathname.replace(/\/+$/,'')
   return u.href
  }catch{return null}
+}
+
+const originalTopics=new Map([["https://blooloop.com/news/kynren-storied-lands-open",["Visitor attractions","Immersive storytelling","Live entertainment","Theme parks","Kynren","The Storied Lands","County Durham","North East England","Tourism","Visitor experience","Days out","History","Heritage tourism","Outdoor theatre","Live performance","Theatrical effects","Vikings","Medieval history","Equestrian stunts","Bird displays","Folklore","Lambton Worm","Attraction development","Work","blooloop"]],["https://www.theguardian.com/lifeandstyle/2026/jul/06/the-one-change-that-worked-i-banned-myself-from-social-media-and-my-children-have-never-been-happier",["Parenting","Screen time","Digital wellbeing","Family life","Social media","Smartphones","Children","Motherhood","Attention","Being present","Habits","Digital boundaries","Distraction","Stress","Rest","Emotional regulation","Work-life balance","Family time","Personal essays","Life","The Guardian"]],["https://www.positive.news/environment/how-a-dysfunctional-english-farm-became-a-biodiversity-hotspot",["Rewilding","Biodiversity","Wildlife conservation","Knepp","Sussex","Nature recovery","Farming","Habitat restoration","Ecology","Birds","Breeding birds","Butterflies","Dragonflies","Damselflies","Turtle doves","Nightingales","Species recovery","Land management","Isabella Tree","Charlie Burrell","Wilding","Ecological monitoring","Environment","England","Good news","Positive News"]]])
+function topicsFor(n){
+ if(!n.url)return []
+ const tags=Array.isArray(n.tags)?n.tags:[]
+ const source=(n.body||'').match(/^([^\n]+) · (Work|Life|Good news)\n\n/)
+ const extra=originalTopics.get(articleKey(n.url))||[]
+ let domain='',slug=''
+ try{const u=new URL(n.url);domain=u.hostname.replace(/^www\./,'');slug=decodeURIComponent(u.pathname).replace(/[-_/]/g,' ')}catch{}
+ const text=[n.title,n.body,n.preview?.title,n.preview?.description,slug].join(' ')
+ const suggested=['Marketing','Advertising','Leadership','Strategy','Storytelling','Branding','AI','Technology','Creativity','Productivity','Travel','Tourism','Family','Parenting','Children','Running','Fitness','Exercise','Wellbeing','Nature','Environment','Community','Design','Culture','Food','Music','Books','History','Science','Education','Social media','Theme parks','Customer experience','Visitor attractions','Business','Sales','Pricing','Research','Sustainability','Rewilding','Wildlife','Sport','Football','Photography','Art','Conservation','Habit','Mindfulness','Sleep','Work-life balance'].filter(t=>new RegExp('\\b'+t+'s?\\b','i').test(text))
+ return cleanTags([...tags,...extra,...suggested,...(source?[source[2],source[1]]:[]),domain])
 }
 function isArticle(n){
  return !!n?.url&&(n.readLater===true||/^[^\n]+ · (?:Work|Life|Good news)\n\n\S/.test(n.body||''))
@@ -52,8 +99,8 @@ async function addToNotes(item){
   if(!Array.isArray(notes))throw Error('Invalid notes')
   if(savedKeys(notes).has(key))return
   const index=notes.findIndex(n=>articleKey(n?.url)===key)
-  const note={readLater:true,readAt:null,title:item.title,url:item.url,body:item.source+' · '+item.category+'\n\n'+item.summary,time:Date.now()}
-  const next=index<0?[note,...notes]:notes.map((n,i)=>i===index?{...n,readLater:true,readAt:null}:n)
+  const note={tags:topicsFor(item),readLater:true,readAt:null,title:item.title,url:item.url,body:item.source+' · '+item.category+'\n\n'+item.summary,time:Date.now()}
+  const next=index<0?[note,...notes]:notes.map((n,i)=>i===index?{...n,tags:cleanTags([...topicsFor(item),...topicsFor(n)]),readLater:true,readAt:null}:n)
   try{await notesApi({rev,data:next});return}
   catch(error){if(error!==409||i===3)throw error}
  }
@@ -101,7 +148,7 @@ function renderArticles(){
   const card=document.createElement('article');card.className='story';card.dataset.key=articleKey(item.url)
   const b=document.createElement('button');b.type='button';b.onclick=()=>saveArticle(item)
   const status=document.createElement('div');status.setAttribute('role','status')
-  card.append(a,b,status);cards.append(card)
+  card.append(a,tagChips(topicsFor(item)),b,status);cards.append(card)
  }
  root.append(cards);paintButtons()
 }
