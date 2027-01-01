@@ -60,6 +60,10 @@ if(url){try{let u=new URL(/^[a-z]+:/i.test(url)?url:'https://'+url);if(!['https:
 save([{title,body,url,time:Date.now()},...entries.filter((_,j)=>j!==editing)])}
 $('cancel').onclick=closeForm;$('add').onclick=()=>openForm(null);$('search').oninput=draw
 document.addEventListener('keydown',e=>{if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target.matches('input,textarea,select')&&!profileBox.open){e.preventDefault();$('search').focus()}})
+document.addEventListener('visibilitychange',async()=>{
+ if(document.hidden||busy||!$('editor').hidden||rev==null)return
+ try{const x=await api();if(!busy&&$('editor').hidden&&x.rev>rev){entries=x.data;rev=x.rev;draw()}}catch{}
+})
 window.onbeforeunload=e=>{if(busy||(!$('editor').hidden&&['title','url','body'].some(k=>$(k).value!==(entries[editing]?.[k]||'')))){e.preventDefault();e.returnValue=true}}
 api().then(x=>{entries=x.data;rev=x.rev;closeForm();draw()}).catch(()=>$('msg').textContent='Unable to load notes. Reload to try again.')
 };</script><script src="/config.js?v=10"></script><script src="/vendor/supabase.js"></script><script src="/suite.js?v=1"></script></html>

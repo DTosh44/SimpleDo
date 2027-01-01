@@ -1,5 +1,5 @@
-<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffffff"><title>SimpleLife</title><link rel="icon" href="/simpledo-icon-v3.svg"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><link rel="stylesheet" href="/styles.css?v=33"><link rel="stylesheet" href="/workspace.css?v=1"><body class="companion life"><div id="account" aria-live="polite">Checking your SimpleDo account…</div><div id="privateApp" class="app-shell" hidden><aside class="sidebar" aria-label="Main navigation"><a href="/life/" class="brand" aria-label="SimpleLife home"><span class="brand-mark"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18H22M5 15A7 7 0 0 1 19 15M12 2V5M2 6L4 8M20 8L22 6M7 22H17"/></svg></span><span class="brand-text"><strong>simplelife<span class="brand-dot">.</span></strong></span></a><nav class="nav-list" id="views" aria-label="Views"></nav><nav class="app-picker" aria-label="Switch apps"><span class="sidebar-label">APPS</span><a aria-label="SimpleDo" style="--accent:#4578c9" href="/index.html#planner"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12L10 18 21 5"/></svg><span><span class="prefix">Simple</span>Do</span></a><a aria-label="SimpleNotes" style="--accent:#167565" href="/notes/"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3H19V15L13 21H5ZM13 21V15H19M9 8H15M9 12H12"/></svg><span><span class="prefix">Simple</span>Notes</span></a><a aria-label="SimpleLife" style="--accent:#be3565" aria-current="page" href="/life/"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18H22M5 15A7 7 0 0 1 19 15M12 2V5M2 6L4 8M20 8L22 6M7 22H17"/></svg><span><span class="prefix">Simple</span>Life</span></a></nav><div class="sidebar-spacer"></div></aside><div class="content"><header class="topbar"><div class="breadcrumbs"><span class="breadcrumb-section" id="where">Today</span></div><div class="top-actions"><span class="sync-status" role="status" id="status">Connecting…</span><button class="button button-outline settings-button" id="profile" aria-label="Account settings">⚙<span> Settings</span></button></div></header><dialog id="profileDialog" aria-label="Account settings"><div class="row"><h2>Account</h2><button id="dismiss">Close</button></div></dialog><div id="error" role="alert"></div><main></main></div></div><script>
-window.openSimple=function(api){'use strict';const key='simplelife.v1',questions=['Who could you make feel appreciated today?','What ordinary thing are you grateful for?','What is one thing worth finishing before starting something new?','Where could you be a little kinder to yourself?','What could you do today to make someone smile?','What deserves more of your attention than your phone?','What is one small act of courage you could take today?','How could you be more present with someone you love?','What have you already got that you once hoped for?','What could you let go of to make today lighter?','What is something you have learned recently?','Who deserves a genuine thank-you?'];const habits=['Exercise','Read 10 pages','Act of kindness','Quality time','Time for myself'];
+<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffffff"><title>SimpleLife</title><link rel="icon" href="/simpledo-icon-v3.svg"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><link rel="stylesheet" href="/styles.css?v=33"><link rel="stylesheet" href="/workspace.css?v=2"><body class="companion life"><div id="account" aria-live="polite">Checking your SimpleDo account…</div><div id="privateApp" class="app-shell" hidden><aside class="sidebar" aria-label="Main navigation"><a href="/life/" class="brand" aria-label="SimpleLife home"><span class="brand-mark"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18H22M5 15A7 7 0 0 1 19 15M12 2V5M2 6L4 8M20 8L22 6M7 22H17"/></svg></span><span class="brand-text"><strong>simplelife<span class="brand-dot">.</span></strong></span></a><nav class="nav-list" id="views" aria-label="Views"></nav><nav class="app-picker" aria-label="Switch apps"><span class="sidebar-label">APPS</span><a aria-label="SimpleDo" style="--accent:#4578c9" href="/index.html#planner"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12L10 18 21 5"/></svg><span><span class="prefix">Simple</span>Do</span></a><a aria-label="SimpleNotes" style="--accent:#167565" href="/notes/"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3H19V15L13 21H5ZM13 21V15H19M9 8H15M9 12H12"/></svg><span><span class="prefix">Simple</span>Notes</span></a><a aria-label="SimpleLife" style="--accent:#be3565" aria-current="page" href="/life/"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18H22M5 15A7 7 0 0 1 19 15M12 2V5M2 6L4 8M20 8L22 6M7 22H17"/></svg><span><span class="prefix">Simple</span>Life</span></a></nav><div class="sidebar-spacer"></div></aside><div class="content"><header class="topbar"><div class="breadcrumbs"><span class="breadcrumb-section" id="where">Today</span></div><div class="top-actions"><span class="sync-status" role="status" id="status">Connecting…</span><button class="button button-outline settings-button" id="profile" aria-label="Account settings">⚙<span> Settings</span></button></div></header><dialog id="profileDialog" aria-label="Account settings"><div class="row"><h2>Account</h2><button id="dismiss">Close</button></div></dialog><div id="error" role="alert"></div><main></main></div></div><script>
+window.openSimple=function(api,notesApi){'use strict';const key='simplelife.v1',questions=['Who could you make feel appreciated today?','What ordinary thing are you grateful for?','What is one thing worth finishing before starting something new?','Where could you be a little kinder to yourself?','What could you do today to make someone smile?','What deserves more of your attention than your phone?','What is one small act of courage you could take today?','How could you be more present with someone you love?','What have you already got that you once hoped for?','What could you let go of to make today lighter?','What is something you have learned recently?','Who deserves a genuine thank-you?'];const habits=['Exercise','Read 10 pages','Act of kindness','Quality time','Time for myself'];
 const $=id=>document.getElementById(id),main=document.querySelector('main'),nav=document.getElementById('views')
 const icons={Today:'M3 10L12 3 21 10V21H15V14H9V21H3Z',Journal:'M5 3H20V21H5Q2 19 5 17H20M4 4V18M9 7H16',Enjoyed:'M12 21L3 12C-2 4 7 0 12 7C17 0 26 4 21 12Z',Insights:'M5 20V13M12 20V4M19 20V9',Settings:'M3 7H7M11 7H21M3 17H13M17 17H21M7 5H11V9H7ZM13 15H17V19H13Z',save:'M3 12L9 18 21 5',sun:'M8 12a4 4 0 1 0 8 0a4 4 0 1 0-8 0M12 1V4M12 20V23M1 12H4M20 12H23M4 4L6 6M18 18L20 20M4 20L6 18M18 6L20 4',moon:'M10 3A9 9 0 1 0 21 14Q9 16 10 3Z',prev:'M15 5L8 12 15 19',next:'M9 5L16 12 9 19'}
 function icon(k){return '<svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="'+icons[k]+'"/></svg>'}
@@ -31,6 +31,54 @@ document.getElementById('profile').onclick=()=>profileBox.showModal()
 document.getElementById('dismiss').onclick=()=>profileBox.close()
 if(window.deviceOnly)document.getElementById('profile').insertAdjacentHTML('beforebegin','<small>Device only</small>')
 let edition={"date":"2027-01-01","items":[{"category":"Work","source":"blooloop","title":"Turning an evening show into a day out","summary":"How Kynren built a daytime attraction around live storytelling in County Durham.","url":"https://blooloop.com/news/kynren-storied-lands-open"},{"category":"Life","source":"The Guardian","title":"Putting the phone down at home","summary":"One parent’s account of what changed when she took a break from social media.","url":"https://www.theguardian.com/lifeandstyle/2026/jul/06/the-one-change-that-worked-i-banned-myself-from-social-media-and-my-children-have-never-been-happier"},{"category":"Good news","source":"Positive News","title":"The birds returning to Knepp","summary":"A look at what two decades of rewilding have done for a Sussex farm.","url":"https://www.positive.news/environment/how-a-dysfunctional-english-farm-became-a-biodiversity-hotspot/"}],"history":[]}
+function articleKey(raw){
+ try{
+  const u=new URL(raw)
+  u.hash=''
+  for(const k of [...u.searchParams.keys()])if(/^(utm_.*|gclid|fbclid)$/i.test(k))u.searchParams.delete(k)
+  u.pathname=u.pathname.replace(/\/+$/,'')
+  return u.href
+ }catch{return null}
+}
+function savedKeys(notes){return new Set(notes.map(n=>articleKey(n?.url)).filter(Boolean))}
+async function addToNotes(item){
+ const key=articleKey(item.url)
+ if(!key||!key.startsWith('https://'))throw Error('Invalid link')
+ for(let i=0;i<4;i++){
+  const {rev,data:notes}=await notesApi()
+  if(!Array.isArray(notes))throw Error('Invalid notes')
+  if(savedKeys(notes).has(key))return
+  const note={title:item.title,url:item.url,body:item.source+' · '+item.category+'\n\n'+item.summary,time:Date.now()}
+  try{await notesApi({rev,data:[note,...notes]});return}
+  catch(error){if(error!==409||i===3)throw error}
+ }
+}
+let known=new Set(),checkVersion=0
+const saving=new Set(),failures=new Map()
+function paintButtons(){
+ document.querySelectorAll('#three .story').forEach(card=>{
+  const key=card.dataset.key,b=card.querySelector('button'),saved=known.has(key),pending=saving.has(key)
+  const label=saved?'✓ Saved to SimpleNotes':pending?'Saving…':failures.has(key)?'Retry save':'Save to SimpleNotes'
+  b.textContent=label;b.disabled=saved||pending;b.classList.toggle('is-saved',saved)
+  b.setAttribute('aria-label',label+' — '+card.querySelector('strong').textContent.replace(' ↗',''))
+  card.querySelector('[role=status]').textContent=saved?'Saved in SimpleNotes under Links.':failures.get(key)||''
+ })
+}
+async function checkNotes(){
+ const version=++checkVersion
+ try{const {data}=await notesApi();if(version===checkVersion&&Array.isArray(data)){known=savedKeys(data);paintButtons()}}catch{}
+}
+async function saveArticle(item){
+ const key=articleKey(item.url)
+ if(saving.has(key)||known.has(key))return
+ saving.add(key);failures.delete(key);paintButtons()
+ try{await addToNotes(item);checkVersion++;known.add(key)}
+ catch(e){failures.set(key,e===401?'Sign in again to save.':e===413?'SimpleNotes storage is full.':e===409?'Your notes changed. Try again.':'Could not confirm the save. Check your connection and retry.')}
+ finally{saving.delete(key);paintButtons()}
+}
+window.addEventListener('beforeunload',event=>{if(saving.size){event.preventDefault();event.returnValue=true}})
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkNotes()})
+checkNotes()
 function renderArticles(){
  const root=$('three');if(!root)return
  const head=document.createElement('div');head.className='row'
@@ -43,9 +91,12 @@ function renderArticles(){
   for(const [tag,txt] of [['small',item.category+' · '+item.source],['strong',item.title+' ↗'],['span',item.summary]]){
    const el=document.createElement(tag);el.textContent=txt;a.append(el)
   }
-  cards.append(a)
+  const card=document.createElement('article');card.className='story';card.dataset.key=articleKey(item.url)
+  const b=document.createElement('button');b.type='button';b.onclick=()=>saveArticle(item)
+  const status=document.createElement('div');status.setAttribute('role','status')
+  card.append(a,b,status);cards.append(card)
  }
- root.append(cards)
+ root.append(cards);paintButtons()
 }
 function valid(x){return x&&/^\d{4}-\d\d-\d\d$/.test(x.date)&&x.date<=today()&&Array.isArray(x.items)&&x.items.length===3&&x.items.every((s,i)=>s.category===['Work','Life','Good news'][i]&&[s.source,s.title,s.summary,s.url].every(t=>typeof t==='string'&&t.trim())&&new URL(s.url).protocol==='https:')}
 async function refresh(){
@@ -62,7 +113,7 @@ document.querySelector('.app-picker').addEventListener('click',async e=>{
  if(link.hasAttribute('aria-current'))return
  if(page==='Enjoyed'&&($('title')?.value||$('notes')?.value)&&!confirm('Leave without saving this review?'))return
  if(dirty&&!busy)await sync()
- while(busy)await new Promise(r=>setTimeout(r,60))
+ while(busy||saving.size)await new Promise(r=>setTimeout(r,60))
  if(!dirty)location.assign(link.href);else $('error').scrollIntoView()
 })
 function render(){
@@ -103,4 +154,4 @@ if(confirm('Replace your journal with this backup?')){data=d;change();render()}}
 Object.assign(window,{backup,sync})
 load()
 };
-</script><script src="/config.js?v=10"></script><script src="/vendor/supabase.js"></script><script src="/suite.js?v=1"></script></html>
+</script><script src="/config.js?v=10"></script><script src="/vendor/supabase.js"></script><script src="/suite.js?v=2"></script></html>

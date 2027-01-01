@@ -41,19 +41,19 @@
    logout.onclick=async()=>{if(!hub&&!confirm('Sign out of all three apps in this browser? Any unsaved edits will be lost.'))return;
     const {error}=await client.auth.signOut({scope:'local'});if(error)alert('Could not sign out. Please retry.')};
    if(hub)return;
-   const empty=()=>app==='notes'?[]:{days:{},reviews:[]};
-   async function api(change){
+   const empty=(target=app)=>target==='notes'?[]:{days:{},reviews:[]};
+   async function api(change,target=app){
      if(locked || (await client.auth.getSession()).data.session?.user.id!==owner)throw 401;
      let q=client.from('simple_documents');
      if(!change){
-       const {data,error}=await q.select('revision,body').eq('user_id',owner).eq('app',app).maybeSingle();
+       const {data,error}=await q.select('revision,body').eq('user_id',owner).eq('app',target).maybeSingle();
        if(error)throw error;
-       return data?{rev:data.revision,data:data.body}:{rev:0,data:empty()};
+       return data?{rev:data.revision,data:data.body}:{rev:0,data:empty(target)};
      }
      const {rev,data}=change;
      if(new Blob([JSON.stringify(data)]).size>1800000)throw 413;
      const row={body:data,revision:rev+1};
-     const write=rev===0?q.insert({...row,user_id:owner,app}):q.update(row).eq('user_id',owner).eq('app',app).eq('revision',rev);
+     const write=rev===0?q.insert({...row,user_id:owner,app:target}):q.update(row).eq('user_id',owner).eq('app',target).eq('revision',rev);
      const res=await write.select('revision').maybeSingle();
      if(res.error?.code==='23505'||(!res.error&&!res.data))throw 409;
      if(res.error)throw res.error;return {rev:res.data.revision};
@@ -67,10 +67,12 @@
      link('All apps','/apps/');
      document.getElementById('privateApp').hidden=false;
      window.deviceOnly=true;
-     window.openSimple(async change=>{
+     async function localApi(change,target=app){
+       const localKey='simple.cache.v1.'+owner+'.'+target;
+       const read=()=>JSON.parse(localStorage.getItem(localKey)||'null');
        if(locked||(await client.auth.getSession()).data.session?.user.id!==owner)throw 401;
        function write(){
-         const last=read()||{rev:0,data:empty()};
+         const last=read()||{rev:0,data:empty(target)};
          if(!change)return last;
          if(last.rev!==change.rev)throw 409;
          if(new Blob([JSON.stringify(change.data)]).size>1800000)throw 413;
@@ -78,7 +80,8 @@
          localStorage.setItem(localKey,JSON.stringify(next));return {rev:next.rev};
        }
        return navigator.locks? navigator.locks.request(localKey,write):write()
-     });
+     }
+     window.openSimple(localApi, change=>localApi(change,'notes'));
      
    }
    function offerLocal(message){
@@ -111,7 +114,7 @@
    if(locked)return;
    document.getElementById('privateApp').hidden=false;
    let initial=first;
-   window.openSimple(async change=>{if(initial&&!change){let x=initial;initial=null;return x}return api(change)});
+   window.openSimple(async change=>{if(initial&&!change){let x=initial;initial=null;return x}return api(change)},change=>api(change,'notes'));
  }
  window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
  start().catch(()=>{show('Unable to open your account or storage. ');link('Try again',location.pathname)});

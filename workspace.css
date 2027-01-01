@@ -102,3 +102,15 @@ dialog #account{margin-top:18px}
 #three .stories small{font-size:12px;font-weight:650;color:var(--blue)}
 #three .stories a:nth-child(2) small{color:#b63464}#three .stories a:nth-child(3) small{color:#167565}
 @media(max-width:950px){#three .stories{grid-template-columns:1fr;gap:14px}.stories a{padding:0 0 14px;border:0;border-bottom:1px solid #eee}.stories a:last-child{padding:0}}
+
+#three .story{display:flex;flex-direction:column;padding-right:18px;border-right:1px solid #eee;min-width:0}
+#three .story:last-child{padding:0;border:none}
+#three .story a{border:0;padding:0;flex:1}
+#three .story button{align-self:flex-start;gap:7px;margin-top:16px;min-height:40px}
+#three .story button:not(:disabled)::before{content:'';width:12px;height:15px;background:currentColor;clip-path:polygon(0 0,100% 0,100% 100%,50% 73%,0 100%,0 0,12% 10%,12% 83%,50% 61%,88% 83%,88% 10%,12% 10%)}
+#three .story button.is-saved{background:#eef8f3;border-color:#d6eade;color:#176447;opacity:1}
+#three .story:nth-child(2) small{color:#b63464}
+#three .story:nth-child(3) small{color:#167565}
+#three .story [role=status]:not(:empty){font-size:12px;color:#883d16;margin-top:8px;line-height:1.5}
+#three .story .is-saved+[role=status]{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+@media(max-width:950px){#three .story{border:0;border-bottom:1px solid #eee;padding:0 0 16px}#three .story button{min-height:44px;margin-top:12px}}
