@@ -131,6 +131,22 @@ async function saveArticle(item){
 window.addEventListener('beforeunload',event=>{if(saving.size){event.preventDefault();event.returnValue=true}})
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkNotes()})
 checkNotes()
+let podcast=null
+function acceptPodcast(p){
+ if(!p||p.category!=='Podcast'||!/^\d{4}-\d\d-\d\d$/.test(p.date)||p.date>today()||p.date<podcast?.date||
+ !Number.isInteger(p.minutes)||p.minutes<1||![p.title,p.source,p.summary,p.url].every(v=>typeof v==='string'&&v.trim())||
+ !Array.isArray(p.tags)||!p.tags.every(t=>typeof t==='string')||new URL(p.url).protocol!=='https:')return false
+ podcast=p
+ renderArticles()
+ return true
+}
+async function refreshPodcast(){
+ try{if(!podcast)acceptPodcast(JSON.parse(localStorage.getItem('simple.podcast')))}catch{}
+ try{
+  const response=await fetch('/life/podcast.json',{cache:'no-store'})
+  if(response.ok&&acceptPodcast(await response.json()))localStorage.setItem('simple.podcast',JSON.stringify(podcast))
+ }catch{}
+}
 function renderArticles(){
  const root=$('three');if(!root)return
  const head=document.createElement('div');head.className='row'
@@ -140,20 +156,31 @@ function renderArticles(){
  reading.onclick=async e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();if(dirty&&!busy)await sync();while(busy||saving.size)await new Promise(r=>setTimeout(r,60));if(!dirty)location.assign(reading.href);else $('error').scrollIntoView()}
  head.append(h,label,reading);root.replaceChildren(head)
  const cards=document.createElement('div');cards.className='stories'
- for(const item of edition.items){
+ for(const item of podcast?[...edition.items,podcast]:edition.items){
+  const audio=item===podcast
   const a=document.createElement('a');a.href=item.url;a.target='_blank';a.rel='noopener noreferrer'
-  for(const [tag,txt] of [['small',item.category+' · '+item.source],['strong',item.title+' ↗'],['span',item.summary]]){
+  for(const [tag,txt] of [['small',(audio?'Podcast · '+item.minutes+' min':item.category)+' · '+item.source],['strong',(audio?'▶ Listen · ':'')+item.title+' ↗'],['span',item.summary]]){
    const el=document.createElement(tag);el.textContent=txt;a.append(el)
   }
   const card=document.createElement('article');card.className='story';card.dataset.key=articleKey(item.url)
   const b=document.createElement('button');b.type='button';b.className='save-story';b.onclick=()=>saveArticle(item)
   const status=document.createElement('div');status.setAttribute('role','status')
-  card.append(a,tagChips(topicsFor(item)),b,status);cards.append(card)
+  card.append(a,tagChips(topicsFor(item)),b,status);if(audio){
+   const heading=document.createElement('h2')
+   heading.style.marginTop='28px'
+   heading.textContent=item.date===today()?'Today’s podcast':'Latest podcast · '+pretty(item.date)
+   const panel=document.createElement('div')
+   panel.className='stories'
+   panel.style.gridTemplateColumns='minmax(0,1fr)'
+   panel.append(card)
+   root.append(heading,panel)
+  }else cards.append(card)
  }
- root.append(cards);paintButtons()
+ head.after(cards);paintButtons()
 }
 function valid(x){return x&&/^\d{4}-\d\d-\d\d$/.test(x.date)&&x.date<=today()&&Array.isArray(x.items)&&x.items.length===3&&x.items.every((s,i)=>s.category===['Work','Life','Good news'][i]&&[s.source,s.title,s.summary,s.url].every(t=>typeof t==='string'&&t.trim())&&new URL(s.url).protocol==='https:')}
 async function refresh(){
+ refreshPodcast()
  try{const cached=JSON.parse(localStorage.getItem('simple.reads'));if(valid(cached)&&cached.date>edition.date){edition=cached;renderArticles()}}catch{}
  try{const r=await fetch('/life/articles.json',{cache:'no-store'});if(!r.ok)return;const x=await r.json();if(valid(x)&&x.date>=edition.date){edition=x;renderArticles();localStorage.setItem('simple.reads',JSON.stringify(x))}}catch{}
 }
