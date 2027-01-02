@@ -135,7 +135,7 @@ let podcast=null
 function acceptPodcast(p){
  if(!p||p.category!=='Podcast'||!/^\d{4}-\d\d-\d\d$/.test(p.date)||p.date>today()||p.date<podcast?.date||
  !Number.isInteger(p.minutes)||p.minutes<1||![p.title,p.source,p.summary,p.url].every(v=>typeof v==='string'&&v.trim())||
- !Array.isArray(p.tags)||!p.tags.every(t=>typeof t==='string')||new URL(p.url).protocol!=='https:')return false
+ !Array.isArray(p.tags)||!p.tags.every(t=>typeof t==='string')||!/^https:\/\/open\.spotify\.com\/episode\/[A-Za-z0-9]{22}$/.test(p.url))return false
  podcast=p
  renderArticles()
  return true
@@ -158,8 +158,8 @@ function renderArticles(){
  const cards=document.createElement('div');cards.className='stories'
  for(const item of podcast?[...edition.items,podcast]:edition.items){
   const audio=item===podcast
-  const a=document.createElement('a');a.href=item.url;a.target='_blank';a.rel='noopener noreferrer'
-  for(const [tag,txt] of [['small',(audio?'Podcast · '+item.minutes+' min':item.category)+' · '+item.source],['strong',(audio?'▶ Listen · ':'')+item.title+' ↗'],['span',item.summary]]){
+  const a=document.createElement('a');a.href=item.url;if(!audio)a.target='_blank';a.rel='noopener noreferrer'
+  for(const [tag,txt] of [['small',(audio?'Podcast · '+item.minutes+' min':item.category)+' · '+item.source],['strong',(audio?'▶ Listen on Spotify · ':'')+item.title+' ↗'],['span',item.summary]]){
    const el=document.createElement(tag);el.textContent=txt;a.append(el)
   }
   const card=document.createElement('article');card.className='story';card.dataset.key=articleKey(item.url)
